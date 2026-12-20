@@ -1,0 +1,17 @@
+{
+  "name": "plain-proof",
+  "plugins": [
+    {
+      "name": "im-stupid",
+      "source": {
+        "source": "local",
+        "path": "./plugins/im-stupid"
+      },
+      "category": "Productivity",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    }
+  ]
+}

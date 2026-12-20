@@ -1,0 +1,4 @@
+interface:
+  display_name: "I'm Stupid"
+  short_description: "Show the result, visual proof and one next step"
+  default_prompt: "Use $im-stupid to show what changed, the proof and one useful next step."

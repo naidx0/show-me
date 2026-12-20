@@ -1,0 +1,15 @@
+{
+  "name": "plain-proof",
+  "metadata": {
+    "description": "Show the result, visual proof and one useful next step."
+  },
+  "owner": {
+    "name": "Plain Proof"
+  },
+  "plugins": [
+    {
+      "name": "im-stupid",
+      "source": "./plugins/im-stupid"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "im-stupid",
+  "version": "0.3.0",
+  "description": "Show the result, visual proof and one useful next step.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "I'm Stupid",
+    "shortDescription": "Show the result, visual proof and one useful next step."
+  }
+}
