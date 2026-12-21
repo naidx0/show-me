@@ -19,19 +19,19 @@ class Proof(unittest.TestCase):
         path = self.root / "orders/runs.csv"
         if data:
             path.write_text(data)
-        return subprocess.run([sys.executable, SCRIPTS / "compare.py", path, "ms"],
+        return subprocess.run([sys.executable, SCRIPTS / "chart.py", "compare", path, "ms"],
                               capture_output=True, text=True)
 
     def test_timings(self):
         result = self.compare()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("| ms | 110 | 85 | -25 | -22.7% |", result.stdout)
+        self.assertIn("| Median | 110 | 85 | -25 | -22.7% |", result.stdout)
         self.assertIn("n=3", result.stdout)
 
     def test_zero_and_unequal_samples(self):
         result = self.compare("build,ms\nnew,1\nold,0\nnew,4\n")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("| ms | 0 | 2.5 | +2.5 | — |", result.stdout)
+        self.assertIn("| Median | 0 | 2.5 | +2.5 | — |", result.stdout)
         self.assertIn("n=1", result.stdout)
         self.assertIn("n=2", result.stdout)
 

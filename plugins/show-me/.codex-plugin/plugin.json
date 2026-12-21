@@ -1,6 +1,6 @@
 {
   "name": "show-me",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Show Me shows what changed, the evidence and what needs your attention.",
   "skills": "./skills/",
   "interface": {

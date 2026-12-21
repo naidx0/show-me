@@ -40,7 +40,7 @@ See the skill’s features/changes.md for capture setups and features/links.md f
 
 Inspect plugins/show-me/hooks/start.cjs. It prints fixed instructions. It does not read your prompt, record your desktop, change project instructions or upload files. The agent still uses its normal tools and permissions. Review evidence for private information before sharing.
 
-The optional browser helper needs local Playwright, matching Chromium and the Playwright video encoder. It creates a local index.html next to its captures. Keep those files together. The numeric helper needs Python 3. No extra dependencies are required for inline tables and diagrams.
+The optional browser helper needs local Playwright, matching Chromium and the Playwright video encoder. It creates a local index.html next to its captures. Keep those files together. The chart helper needs only Python 3. It prints text charts and writes an SVG when asked. No extra dependencies are required for inline tables and diagrams.
 
 ## Remove
 

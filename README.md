@@ -2,7 +2,7 @@
 
 **See what your agent changed and check it for yourself.**
 
-Show Me gives Codex, Claude Code, and other agents a format for handing back finished work. You get the outcome, where the request came from, and something you can inspect: a screenshot, a recording, a diagram, or the exact check.
+Show Me gives Codex, Claude Code, and other agents a format for handing back finished work. You get the outcome, where the request came from, and something you can inspect: a screenshot, a recording, a chart, a diagram, or the exact check.
 
 [Install](#install) · [See more examples](plugins/show-me/skills/show-me/features/handoffs.md) · [Read the skill](plugins/show-me/skills/show-me/SKILL.md)
 
@@ -17,13 +17,35 @@ Show Me gives Codex, Claude Code, and other agents a format for handing back fin
 | ![Profile settings with a gray Save button](docs/before-light.png) | ![The same profile settings with a blue Save button](docs/after-light.png) |
 
 - **Save button**
-  - **Why this approach:** Text beside the button keeps the confirmation next to the click without adding a toast.
   - **Checked:** Clicking Save in a local browser displayed “Saved” beside the button.
   - **Unverified:** Persistence. The demo has no storage.
 
 **Next** · Once storage is wired up, save a new name and check that it survives a reload.
 
-Migrations, deployments and other stateful work also get a **Risk / Undo** line with the way back. If you need to decide something, the last line is one **Ask**. Updates along the way stay to a line or two.
+Migrations, deployments and other stateful work also get a **Risk / Undo** line with the way back. If you need to decide something, the last line is one **Ask**.
+
+### While it's still running
+
+> **Status ping:** `e2e` failed, one job still running
+>
+> `✗ e2e · ✓ lint · ✓ unit · ▸ windows`
+>
+> Checkout timed out at the login redirect. I'm reproducing it locally now.
+
+Failures come first. A step gets a tick only if the agent saw it pass.
+
+### When there are numbers
+
+![Dot chart of 12 page loads before and 12 after. The median falls from 211 to 162 ms.](docs/chart.svg)
+
+Every dot is one run, so you can see the spread behind the median. This one uses [sample data](docs/sample-runs.csv). In a plain terminal the same command prints text bars:
+
+```text
+Before  ████████████████████████  211 ms
+After   ██████████████████▍       162 ms
+```
+
+With too few runs it skips the chart and says so. If the two sides overlap too much, it tells the agent not to claim a win.
 
 ## Install
 
@@ -69,7 +91,8 @@ Ask normally. Name the evidence you want before the agent starts, so it can capt
 |---|---|
 | What changed on screen? | Same screen, same state, before and after. |
 | Does the interaction work? | A short clip of the action and result. For a save, check again after reload. |
-| How much faster is it? | Before and after on the same workload, with units and sample counts. |
+| How much faster is it? | A chart of every run, before and after, on the same workload. |
+| What takes up the space or time? | Ranked bars, largest first. |
 | Where does the request go? | A small diagram with labeled arrows and a check for the changed path. |
 | What did this PR verify? | The PR, the CI job for its revision, and the exact regression test. |
 

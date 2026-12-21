@@ -1,23 +1,39 @@
-# Measurements
+# Numbers
 
-## Sub-features
+## Pick the form
 
-Compare like-for-like latency, throughput, cost, counts or quality. Retain a guard metric when a gain could hide a regression.
+Ask what the reader needs to see. Often it isn't a chart.
 
-## How to get to it (user POV)
+| The numbers are | Show | Command |
+|---|---|---|
+| One value, before and after | A sentence. “Bundle fell from 380 to 366 kB (−3.7%).” | |
+| Before and after, 5+ runs a side | Table with range, plus a chart of every run | `chart.py compare runs.csv ms --better lower` |
+| Before and after, fewer runs | The table alone, called a rough check | same |
+| Several things ranked | Bars from zero, largest first | `chart.py bars sizes.csv chunk kB` |
+| Parts of one whole | The same bars with percentages | add `--share` |
+| Change over time, 5+ points | Line or sparkline | `chart.py trend days.csv day ms` |
+| Progress, or use of a budget | Meter | `chart.py meter 365.8 380 kB` |
+| A win that could hide a loss | Both numbers in one table | |
+| Different units | A table, or one chart each. Never two scales on one chart. | |
+| Pass or fail | Say it | |
 
-Repeat the same operation with the same input, environment, cache state, warmup and sampling policy on both revisions. State whether higher or lower is better. Prefer the project's benchmark over hand timing.
+Run `python3 "$SKILL/scripts/chart.py" --help` for the options. Every kind prints Markdown with text bars that read in any chat. `compare`, `bars` and `trend` also take `--svg new-file.svg --title "What it shows"` for an image that follows light and dark mode. If this chat has its own chart card, give it the same data. Look at an image before you send it.
 
-## Driving it with raw samples
+`runs.csv` has `build,ms`, one run per row, tagged `old` or `new`. The others take one label column and one value column.
 
-Preconditions: comparable observations with units. Keep raw samples and the exact command. For a median, use `python3 "$SKILL/scripts/compare.py" runs.csv ms` with a header of `build,ms` and one measurement per row, tagged old or new. Replace ms with the actual column. The command prints Markdown and never edits the CSV.
+## Get comparable numbers
 
-For one measure, lead with the comparison in a sentence. Example: “Local median fell from 200 to 160 ms (−40 ms, −20%, three runs per version).” Use a table when several values need to be compared together. The helper prints a table for these local observations.
+Use the same input, machine, cache state, warmup and sampling on both sides. Prefer the project's benchmark over hand timing. Keep the raw runs and the exact command. Say what bounds the result if you know.
 
-| Median | Before (n=3) | After (n=3) | Change | Relative |
-|---|---:|---:|---:|---:|
-| ms | 200 | 160 | -40 | -20.0% |
+## Say it honestly
 
-## Gotchas
-
-Use the requested statistic. For p95 use the benchmark's percentile method and enough observations. Change is after minus before. Divide by a positive baseline for relative percent. For rates distinguish percentage points from percent. Show missing cells as unavailable and withhold the delta. Flag single samples, noise, different workloads and regressions. A local sample cannot establish a production gain.
+- **Lead with the takeaway in words.** The chart backs it up.
+- **Show the spread.** If each median sits inside the other side's range, there's no clear change. The helper says so.
+- **Show the tail.** With 20+ runs a side the helper adds p95. A better median with a worse p95 is a trade, not a win.
+- **Bold a regression**, including one in a number nobody asked about.
+- **2% → 4% is +2 points**, or double. Don't write “+2%”.
+- **From zero there's no percentage.** “0 → 5 errors” is the whole story.
+- **Bars start at zero.** A line may not, so say where its scale starts.
+- **Leave gaps as gaps.** Don't join a line across missing data or fill in a cell.
+- **Local runs aren't production.** Put that under Unverified.
+- Never draw a chart from numbers you estimated.

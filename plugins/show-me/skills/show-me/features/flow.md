@@ -27,7 +27,7 @@ flowchart LR
 
 A cache miss would go to the index and return fresh results. A hit would return the cached response. To verify the miss branch, run an uncached query and check the returned results against the index.
 
-Keep the diagram small. Use edge labels for the action, data or decision. Explain the changed branch and its verification gap in prose. Check the rendered labels and direction. In a client without Mermaid, attach a locally rendered SVG or show a short arrow path and provide the Mermaid source. Never upload private architecture to a public renderer.
+Keep the diagram small. Use edge labels for the action, data or decision. Explain the changed branch and its verification gap in prose. Check the rendered labels and direction. Where Mermaid shows up as code, attach a locally rendered image or write a short arrow path such as `Search → API → cache miss → index`. Don't paste the source. Never upload private architecture to a public renderer.
 
 For other work choose the smallest useful supplement or standalone view.
 

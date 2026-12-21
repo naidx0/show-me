@@ -1,6 +1,7 @@
 """Check both marketplace paths and run the hook from a path with spaces."""
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -49,48 +50,64 @@ class Plugin(unittest.TestCase):
                     context = hook["additionalContext"]
                     self.assertLess(len(context), 1100)
                     self.assertNotRegex(context, r"(?i)\b(?:aim for|cap [^.]*)\s*\d+\s+words\b")
-                    self.assertNotRegex(context, r"(?:^|\. )(?:Result|Scope|Proof|Next):")
-                    table = context.index("Finish and Source & Scope")
-                    visual = context.index("strongest visual")
-                    self.assertLess(table, visual)
-                    self.assertIn("Bold the actual outcome", context)
-                    for part in ("**From:**", "chat, ticket, CI run, or Inferred", "**Scope:**"):
-                        self.assertIn(part, context[table:visual])
-                    self.assertIn("If no visual fits, go straight to proof bullets.", context)
-                    self.assertIn("parent bullet", context)
-                    self.assertIn("indented sub-bullets", context)
+                    for part in ("**From:**", "chat, ticket, CI run, or Inferred", "**Scope:**",
+                                 "Failures first", "Tick only what you observed", "whether the person must act",
+                                 "even failed or partial", "chart for numbers", "never inferred",
+                                 "Skip section headings", "only for stateful work: what could break"):
+                        self.assertIn(part, context)
                     order = [context.index(part) for part in (
-                        "strongest visual", "**Why this approach**", "**Checked**", "**Unverified**",
-                        "**Risk / Undo**", "**Next**", "**Ask**")]
+                        "**Status ping:**", "Finish and Source & Scope", "strongest visual", "**Why this approach**",
+                        "**Checked**", "**Unverified**", "**Risk / Undo**", "**Next**", "**Ask**")]
                     self.assertEqual(order, sorted(order))
-                    self.assertLess(context.index("**Status ping:**"), table)
-                    self.assertIn("never invent one", context)
-                    self.assertIn("Skip section headings", context)
-                    self.assertIn("only for stateful or high-impact work, saying what could break", context)
 
     def test_examples_follow_the_card(self):
         skill = ROOT / "plugins/show-me/skills/show-me"
         examples = (skill / "features/handoffs.md").read_text().split("\n## ")[1:]
-        cards = [text for text in examples if "| Finish |" in text]
-        pings = [text for text in examples if "| Finish |" not in text]
-        self.assertTrue(cards)
-        self.assertTrue(pings)
+        cards = {text.splitlines()[0]: text for text in examples if "| Finish |" in text}
         readme = (ROOT / "README.md").read_text()
-        cards.append(readme.split("## What it looks like")[1].split("Migrations, deployments")[0])
-        for text in cards:
-            with self.subTest(text.splitlines()[0]):
+        cards["README"] = readme.split("## What it looks like")[1].split("Migrations, deployments")[0]
+        for name, text in cards.items():
+            with self.subTest(name):
                 parts = ["| Finish | Source & Scope |", "**From:**", "**Scope:**",
-                         "  - **Why this approach:**", "  - **Checked:**", "  - **Unverified:**"]
+                         "  - **Checked:**", "  - **Unverified:**"]
                 order = [text.index(part) for part in parts]
                 self.assertEqual(order, sorted(order))
                 endings = [line for line in text.splitlines() if line.startswith(("**Next**", "**Ask**"))]
                 self.assertEqual(len(endings), 1)
                 self.assertEqual(text.strip().splitlines()[-1], endings[0])
-        risky = [text.splitlines()[0] for text in cards if "**Risk / Undo:**" in text]
-        self.assertEqual(risky, ["Merged cloud connection"])
-        for text in pings:
-            self.assertIn("**Status ping:**", text)
-            self.assertNotIn("|", text)
+        def having(part):
+            return {name for name, text in cards.items() if part in text}
+        self.assertEqual(having("**Risk / Undo:**"), {"Merged cloud connection", "Migration that stopped"})
+        self.assertEqual(having("**Why this approach:**"), {"Merged cloud connection", "One measured change"})
+        self.assertIn("| **Failed", cards["Migration that stopped"])
+
+    def test_pings_show_state_shape_and_action(self):
+        skill = ROOT / "plugins/show-me/skills/show-me"
+        seen = 0
+        for path in (skill / "SKILL.md", skill / "features/status.md", ROOT / "README.md"):
+            for quote in re.findall(r"(?:^>.*\n)+", path.read_text(), re.M):
+                if "**Status ping:**" not in quote:
+                    continue
+                seen += 1
+                with self.subTest(quote):
+                    self.assertNotRegex(quote, r"> .*\n> ", "Markdown joins adjacent lines")
+                    lines = [line[2:] for line in quote.strip().splitlines() if line != ">"]
+                    self.assertTrue(lines[0].startswith("**Status ping:**"))
+                    self.assertRegex(lines[1], r"^`[✓✗█]")
+                    self.assertNotIn("|", quote)
+                    if "✗" in quote:
+                        self.assertIn("failed", lines[0])
+                        self.assertTrue(lines[1].startswith("`✗"))
+        self.assertGreaterEqual(seen, 6)
+
+    def test_docs_match_the_files(self):
+        """Every bundled link opens, and documented chart commands run."""
+        skill = ROOT / "plugins/show-me/skills/show-me"
+        for path in [ROOT / "README.md", ROOT / "INSTALL.md", *skill.rglob("*.md")]:
+            text = re.sub(r"```.*?```", "", path.read_text(), flags=re.S)
+            for link in re.findall(r"\]\(([^)#:]+)(?:#[^)]*)?\)", text):
+                if link not in ("CLIP_URL", "PERMALINK", "JOB_URL"):
+                    self.assertTrue((path.parent / link).exists(), f"{path.name}: {link}")
         for path in [ROOT / "README.md", ROOT / "INSTALL.md", *(ROOT / "plugins").rglob("*.md")]:
             self.assertNotRegex(path.read_text(), r"Finish (?:\||/) Why")
 

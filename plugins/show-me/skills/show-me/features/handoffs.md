@@ -1,6 +1,6 @@
 # Show Me examples
 
-The Cloud Connect reply and the status ping are illustrative. Use links to the actual request and checks when applying them. The Save and performance examples use local fixtures.
+The Cloud Connect, bundle and migration replies are illustrative. The Save and performance examples use local fixtures. Use links to the actual request and checks when applying them.
 
 ## Merged cloud connection
 
@@ -27,7 +27,7 @@ flowchart TD
 
 ## UI interaction
 
-A small screen change, so there is no Risk / Undo line.
+A small screen change. No choice worth explaining and nothing stateful, so those lines are gone.
 
 | Finish | Source & Scope |
 |---|---|
@@ -36,7 +36,6 @@ A small screen change, so there is no Risk / Undo line.
 [Matched Before and After screenshots and the playable click recording.]
 
 - **Save button**
-  - **Why this approach:** Text beside the button keeps the confirmation next to the click without adding a toast.
   - **Checked:** Matched screenshots show gray turn blue. The clip shows “Saved” after the click.
   - **Unverified:** Persistence. The fixture has no storage.
 
@@ -44,7 +43,7 @@ A small screen change, so there is no Risk / Undo line.
 
 ## One measured change
 
-There is a real choice to make, so it ends with Ask.
+One value fell by a factor of hundreds, so a table says it better than a bar too short to see.
 
 | Finish | Source & Scope |
 |---|---|
@@ -61,8 +60,44 @@ There is a real choice to make, so it ends with Ask.
 
 **Ask** · Open the PR now or measure on staging first? Now starts review sooner. Staging first puts realistic numbers in the PR.
 
+## Where the bundle went
+
+Several things ranked, so it gets bars.
+
+| Finish | Source & Scope |
+|---|---|
+| **No change yet** · Half the launch bundle is vendor code. | **From:** Chat · **Scope:** Measuring only. Nothing was edited. |
+
+```text
+vendor    ████████████████████████  184.2 kB (50%)
+editor    ████████████▌             96.5 kB (26%)
+charts    █████▎                    41 kB (11%)
+Other     █████▋                    44.1 kB (12%)
+```
+
+- **Launch bundle**
+  - **Checked:** Production build, minified, before compression. [Build report]
+  - **Unverified:** Which vendor packages are used at launch.
+
+**Next** · Break the vendor chunk down by package.
+
+## Migration that stopped
+
+It failed, so the first word says so and the card says what state things are in.
+
+| Finish | Source & Scope |
+|---|---|
+| **Failed, nothing changed** · The email migration stopped on duplicate addresses. [Run] | **From:** [Login ticket] · **Scope:** Staging only. Production wasn't touched. |
+
+`✓ backup → ✗ migrate → · verify`
+
+- **Email migration**
+  - **Checked:** The transaction rolled back. 4,812 rows before and after, same checksum.
+  - **Unverified:** Whether production has the same duplicates.
+- **Risk / Undo:** Rerunning is safe because it rolls back whole. The backup table is still there and can be dropped.
+
+**Ask** · Merge the 14 duplicate accounts, or skip them and report? Merging fixes login for everyone but can't be undone. Skipping leaves 14 people locked out.
+
 ## Status ping
 
-Work is still running, so there is no table.
-
-> **Status ping:** Fixed the lint failure and pushed. Two of three CI jobs are green, Windows is still running.
+Work still running gets a [status ping](status.md) and no card.
