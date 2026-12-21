@@ -17,7 +17,7 @@ The reader should know in five seconds what happened, whether to believe it and 
 
 | Where the work stands | Send |
 |---|---|
-| Still running | A **status ping** |
+| Still running, or the reader asks how it's going | A **status ping** |
 | Stuck on the reader's decision | The ping's first two lines, then **Ask** |
 | Over, including failed, partial, reverted or nothing to change | The **handoff** |
 | It was an ordinary question | A normal answer |

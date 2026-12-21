@@ -41,8 +41,10 @@ Failures come first. A step gets a tick only if the agent saw it pass.
 Every dot is one run, so you can see the spread behind the median. This one uses [sample data](docs/sample-runs.csv). In a plain terminal the same command prints text bars:
 
 ```text
-Before  ████████████████████████  211 ms
-After   ██████████████████▍       162 ms
+Median   Before  █████████████████████▊    211 ms
+         After   ████████████████▊         162 ms
+Highest  Before  ████████████████████████  232 ms
+         After   ███████████████████▏      185 ms
 ```
 
 With too few runs it skips the chart and says so. If the two sides overlap too much, it tells the agent not to claim a win.

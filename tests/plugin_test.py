@@ -51,7 +51,7 @@ class Plugin(unittest.TestCase):
                     self.assertLess(len(context), 1100)
                     self.assertNotRegex(context, r"(?i)\b(?:aim for|cap [^.]*)\s*\d+\s+words\b")
                     for part in ("**From:**", "chat, ticket, CI run, or Inferred", "**Scope:**",
-                                 "Failures first", "Tick only what you observed", "whether the person must act",
+                                 "or asked how it's going", "Failures first", "Tick only what you observed", "whether the person must act",
                                  "even failed or partial", "chart for numbers", "never inferred",
                                  "Skip section headings", "only for stateful work: what could break"):
                         self.assertIn(part, context)

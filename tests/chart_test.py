@@ -43,7 +43,7 @@ class Chart(unittest.TestCase):
         self.assertIn("| Median | 200 | 100 | -100 better | -50.0% |", out)
         self.assertIn("| Range | 190–210 | 90–110 |", out)
         bars = [line.count("█") for line in out.splitlines() if "█" in line]
-        self.assertEqual(bars, [24, 12])
+        self.assertEqual(bars, [22, 11, 24, 12])
         dots = [float(dot.get("cx")) for dot in ElementTree.parse(self.root / "out.svg").iter(SVG + "circle")]
         self.assertEqual(len(dots), 10)
         self.assertAlmostEqual(dots[0], 90 + 200 / 210 * 440, places=1)
@@ -63,6 +63,11 @@ class Chart(unittest.TestCase):
                        data=self.runs([100] * 20, [50] * 18 + [900] * 2))
         self.assertIn("| Median | 100 | 50 | -50 better |", tail)
         self.assertIn("| p95 | 100 | 900 | +800 **worse** |", tail)
+        chart = [line.count("█") for line in tail.split("```")[1].splitlines() if "ms" in line]
+        self.assertEqual(max(chart), chart[3], "the regression must be the longest bar in the chart")
+        scores = self.ok("compare", "data.csv", "ms", "--better", "higher",
+                         data=self.runs([50] * 20, [90] * 18 + [1] * 2))
+        self.assertIn("| p5 | 50 | 1 | -49 **worse** |", scores)
 
     def test_bars(self):
         rows = "part,kB\n" + "".join(f"p{i},{i}\n" for i in range(1, 11)) + "tiny,0.01\n"

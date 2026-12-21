@@ -29,7 +29,7 @@ Use the same input, machine, cache state, warmup and sampling on both sides. Pre
 
 - **Lead with the takeaway in words.** The chart backs it up.
 - **Show the spread.** If each median sits inside the other side's range, there's no clear change. The helper says so.
-- **Show the tail.** With 20+ runs a side the helper adds p95. A better median with a worse p95 is a trade, not a win.
+- **Show the tail.** The helper charts the slow end beside the median, and p95 with 20+ runs a side. A better median with a worse tail is a trade, not a win. Never chart the medians alone.
 - **Bold a regression**, including one in a number nobody asked about.
 - **2% → 4% is +2 points**, or double. Don't write “+2%”.
 - **From zero there's no percentage.** “0 → 5 errors” is the whole story.

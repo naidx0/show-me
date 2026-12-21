@@ -70,8 +70,12 @@ def save(path, title, height, body):
     print(f"\nChart saved to {path}")
 
 
-def p95(values):
-    return sorted(values)[-(-len(values) * 95 // 100) - 1]
+def tail(values, better):
+    """The bad end of the runs. A median alone can hide a regression there."""
+    ordered = sorted(values, reverse=better == "higher")
+    if len(values) >= 20:
+        return ordered[-(-len(values) * 95 // 100) - 1]
+    return ordered[-1]
 
 
 def compare(args):
@@ -88,7 +92,7 @@ def compare(args):
     print("|---|---:|---:|---:|---:|")
     rows = [("Median", median(old), median(new))]
     if min(len(old), len(new)) >= 20:
-        rows.append(("p95", p95(old), p95(new)))
+        rows.append(("p5" if args.better == "higher" else "p95", tail(old, args.better), tail(new, args.better)))
     for name, before, after in rows:
         delta = after - before
         verdict = ""
@@ -114,9 +118,12 @@ def compare(args):
         return
     top = max(old + new)
     if min(old + new) >= 0 and top > 0:
-        peak = max(before, after)
-        fence([f"{name}  {bar(value, peak)}  {number(value)} {args.metric}"
-               for name, value in (("Before", before), ("After ", after))])
+        if len(rows) == 1:
+            rows.append(("Lowest" if args.better == "higher" else "Highest", tail(old, args.better), tail(new, args.better)))
+        peak = max(value for row in rows for value in row[1:])
+        fence([f"{name:7}  {side}  {bar(value, peak)}  {number(value)} {args.metric}"
+               for title, *pair in rows
+               for name, side, value in ((title, "Before", pair[0]), ("", "After ", pair[1]))])
         if args.svg:
             body, x = [], lambda v: 90 + float(v / top) * 440
             for row, (name, kind, values) in enumerate((("Before", "was", old), ("After", "now", new))):
