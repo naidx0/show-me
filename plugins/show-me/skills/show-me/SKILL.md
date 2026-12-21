@@ -42,15 +42,15 @@ python3 "$SKILL/scripts/pr_links.py" --list-jobs
 
 ## The handoff
 
-Use one compact table at the top, with a bold outcome linked to the PR, check, or artifact that establishes it. Put the request and its source in the neighboring cell.
+Use one compact table at the top, with a bold outcome in the Finish cell. Link the PR, check, or artifact that establishes it. Put the request and its source in the neighboring cell.
 
-| What happened | Why |
+| Finish | Why |
 |---|---|
 | **Merged** · Settings now lists the connected workspace. [PR] | Requested in the setup ticket so the connection is visible after reload. [Request] |
 
 These links are placeholders. Use links the reader can open. If the prompt is the source, quote or paraphrase it briefly and name the chat. Label inferred scope and say when the source is unavailable. Distinguish merge, rollout, and verification. For hosts that cannot render tables, use two plain lines with the same information.
 
-Place the strongest visual directly below the table. Then use a few short bullets to explain what was observed, what it proves, and any important gap. Bold the main outcome and any finding or blocker that changes how the reader interprets it. Keep matching check links by the claim. Finish with a plain sentence for a concrete follow-up or a real question when one remains. Let the table and visual organize the reply. Skip standalone Result, Scope, Proof, and Next headings.
+Place the strongest visual directly below the table. Then use a few short bullets to explain what was observed, what it proves, and any important gap. Bold the main outcome and any finding or blocker that changes how the reader interprets it. Keep matching check links by the claim. Keep proof inline under the table without a separate heading. When a concrete follow-up or decision remains, end with one **Next** line that says what should happen or asks the question plainly.
 
 - **Show the change.** Use native cards, playable clips, paired screenshots or an inspectable diff. For flows, state changes, handoffs and failure branches, lead with a small diagram. Label arrows with what happens and explain the changed path or last verified boundary in a sentence below. Pair implemented flows with a real check. See [diagram examples](features/flow.md).
 - **Match the proof to the question.** Use a one-line comparison for one metric. Use a compact table when readers need to compare values, cases or checks. Explain the takeaway and state the scope, sample or conditions. For before-and-after evidence use matching inputs and label any missing baseline.

@@ -4,7 +4,7 @@ The Cloud Connect reply is illustrative. Use links to the actual request and che
 
 ## Merged cloud connection
 
-| What happened | Why |
+| Finish | Why |
 |---|---|
 | **Merged** · Settings now lists the workspace you connected. Production rollout is pending. | Requested in the Cloud Connect setup ticket. Add workspace linking in Settings and keep the linked workspace visible after reload. |
 
@@ -20,11 +20,11 @@ flowchart TD
 | Approve, then reload | Same workspace still listed |
 | Cancel | Returned to Settings with no new connection |
 
-After rollout, connect one test workspace in production and verify that it survives a reload.
+**Next** · After rollout, connect one test workspace in production and verify that it survives a reload.
 
 ## UI interaction
 
-| What happened | Why |
+| Finish | Why |
 |---|---|
 | **Implemented locally** · Save now stands out and confirms your click. | Demo prompt asked for a more visible Save button and feedback on click. |
 
@@ -33,11 +33,11 @@ After rollout, connect one test workspace in production and verify that it survi
 - Same form in both screenshots. The button changed from gray to blue.
 - The clip shows “Saved” beside the button after a click. The local fixture has no storage.
 
-Once storage is connected, reload after editing and saving the display name. Check that the value stays.
+**Next** · Once storage is connected, reload after editing and saving the display name. Check that the value stays.
 
 ## One measured change
 
-| What happened | Why |
+| Finish | Why |
 |---|---|
 | **Implemented locally** · The ID filter returned the same ordered results with less work. | Benchmark prompt asked to speed up the ID filter while preserving results. |
 

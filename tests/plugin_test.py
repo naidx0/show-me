@@ -50,12 +50,13 @@ class Plugin(unittest.TestCase):
                     self.assertLess(len(context), 1100)
                     self.assertNotRegex(context, r"(?i)\b(?:aim for|cap [^.]*)\s*\d+\s+words\b")
                     self.assertNotRegex(context, r"(?:^|\. )(?:Result|Scope|Proof|Next):")
-                    table = context.index("What happened and Why")
+                    table = context.index("Finish and Why")
                     visual = context.index("strongest visual")
                     self.assertLess(table, visual)
                     self.assertIn("Bold the actual outcome", context)
                     self.assertIn("prompt, issue, or plan", context[table:visual])
                     self.assertIn("inferred scope", context[table:visual])
+                    self.assertGreater(context.index("**Next**"), visual)
 
 
 if __name__ == "__main__":

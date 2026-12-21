@@ -10,7 +10,7 @@ See what changed, inspect the evidence and understand what needs your attention.
 
 ## Example handoff
 
-| What happened | Why |
+| Finish | Why |
 |---|---|
 | **Implemented locally** · Save shows “Saved” when clicked. | The demo request asked for a more visible Save button and an acknowledgment on click. |
 
@@ -21,7 +21,7 @@ See what changed, inspect the evidence and understand what needs your attention.
 - Same form before and after. Clicking Save now shows “Saved” beside the button.
 - The local demo has no storage.
 
-Once storage is connected, reload the page and check that the edited name survives.
+**Next** · Once storage is connected, reload the page and check that the edited name survives.
 
 [More worked handoffs](plugins/show-me/skills/show-me/features/handoffs.md)
 
