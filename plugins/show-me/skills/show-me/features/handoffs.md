@@ -4,11 +4,9 @@ The Cloud Connect reply is illustrative. Use links to the actual request and che
 
 ## Merged cloud connection
 
-**Result** · Merged. Settings now lists the workspace you connected. Production rollout is pending.
-
-**Scope** · Requested in the Cloud Connect setup ticket. Add workspace linking in Settings and keep the linked workspace visible after reload.
-
-**Proof**
+| What happened | Why |
+|---|---|
+| **Merged** · Settings now lists the workspace you connected. Production rollout is pending. | Requested in the Cloud Connect setup ticket. Add workspace linking in Settings and keep the linked workspace visible after reload. |
 
 ```mermaid
 flowchart TD
@@ -22,30 +20,26 @@ flowchart TD
 | Approve, then reload | Same workspace still listed |
 | Cancel | Returned to Settings with no new connection |
 
-**Next** · After rollout, connect one test workspace in production and verify that it survives a reload.
+After rollout, connect one test workspace in production and verify that it survives a reload.
 
 ## UI interaction
 
-**Result** · Implemented locally. Save now stands out and confirms your click.
-
-**Scope** · Demo prompt asked for a more visible Save button and feedback on click.
-
-**Proof**
+| What happened | Why |
+|---|---|
+| **Implemented locally** · Save now stands out and confirms your click. | Demo prompt asked for a more visible Save button and feedback on click. |
 
 [Matched Before and After screenshots and the playable click recording.]
 
 - Same form in both screenshots. The button changed from gray to blue.
 - The clip shows “Saved” beside the button after a click. The local fixture has no storage.
 
-**Next** · Once storage is connected, reload after editing and saving the display name. Check that the value stays.
+Once storage is connected, reload after editing and saving the display name. Check that the value stays.
 
 ## One measured change
 
-**Result** · Implemented locally. The ID filter returned the same ordered results with less work.
-
-**Scope** · Benchmark prompt asked to speed up the ID filter while preserving results.
-
-**Proof**
+| What happened | Why |
+|---|---|
+| **Implemented locally** · The ID filter returned the same ordered results with less work. | Benchmark prompt asked to speed up the ID filter while preserving results. |
 
 **42.45 ms → 0.064 ms** median, 12 samples per version.
 

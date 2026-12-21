@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = HERE.parent / "plugins/im-stupid/skills/im-stupid/scripts"
+SCRIPTS = HERE.parent / "plugins/show-me/skills/show-me/scripts"
 
 
 class Proof(unittest.TestCase):

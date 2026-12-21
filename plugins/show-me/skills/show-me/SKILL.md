@@ -1,5 +1,5 @@
 ---
-name: im-stupid
+name: show-me
 description: "Give a Show Me handoff with the result, request source and visual evidence. Use for work wrap-ups, PR handoffs, requests to show what changed, or project instructions enabling Show Me (formerly I'm Stupid). Start before edits to preserve the baseline. Skip ordinary questions and honor requests for a different format."
 ---
 
@@ -9,7 +9,7 @@ Make the result easy to check and give the reader enough context to respond. Use
 
 With the plugin's SessionStart hook enabled, use this format by default for work handoffs. Without hooks, users can opt in through AGENTS.md or CLAUDE.md.
 
-> Use im-stupid for work handoffs. Plan evidence before editing. Report the result, scope and request source, visual proof, and any meaningful next step or decision.
+> Use show-me for work handoffs. Plan evidence before editing. Use a compact outcome-and-request table, then visual evidence, short notes, and any meaningful next step or decision.
 
 ## Launch
 
@@ -42,12 +42,15 @@ python3 "$SKILL/scripts/pr_links.py" --list-jobs
 
 ## The handoff
 
-Use this order. The result and scope can each fit on one line. Keep the explanation in short notes under the visual.
+Use one compact table at the top, with a bold outcome linked to the PR, check, or artifact that establishes it. Put the request and its source in the neighboring cell.
 
-1. **Result.** Start with the actual state and the observable outcome. Say merged, shipped, implemented locally, proposed, or blocked as appropriate. Link a PR or deployment when one establishes that state. Merge and rollout are separate states.
-2. **Scope.** Say why the work was done and where that came from. Link the prompt, issue, approved plan or implementation phase when accessible. Otherwise cite its title or briefly paraphrase the request, such as “Requested in this chat to keep connected workspaces visible after reload.” Label inferred scope as inferred and identify a missing source plainly. A test or commit proves what happened. The request source establishes why it was in scope.
-3. **Proof.** Put the strongest visual here, then add short notes that connect the observed behavior to the request. Show what was checked and which environment or revision it covers. Put any gap beside the claim. Prefer a few bullets when the evidence needs explanation.
-4. **Next** or **Question.** Include a concrete follow-up or an actual decision the reader needs to make. Say what it would verify or change. Skip this line when everything relevant is settled.
+| What happened | Why |
+|---|---|
+| **Merged** · Settings now lists the connected workspace. [PR] | Requested in the setup ticket so the connection is visible after reload. [Request] |
+
+These links are placeholders. Use links the reader can open. If the prompt is the source, quote or paraphrase it briefly and name the chat. Label inferred scope and say when the source is unavailable. Distinguish merge, rollout, and verification. For hosts that cannot render tables, use two plain lines with the same information.
+
+Place the strongest visual directly below the table. Then use a few short bullets to explain what was observed, what it proves, and any important gap. Bold the main outcome and any finding or blocker that changes how the reader interprets it. Keep matching check links by the claim. Finish with a plain sentence for a concrete follow-up or a real question when one remains. Let the table and visual organize the reply. Skip standalone Result, Scope, Proof, and Next headings.
 
 - **Show the change.** Use native cards, playable clips, paired screenshots or an inspectable diff. For flows, state changes, handoffs and failure branches, lead with a small diagram. Label arrows with what happens and explain the changed path or last verified boundary in a sentence below. Pair implemented flows with a real check. See [diagram examples](features/flow.md).
 - **Match the proof to the question.** Use a one-line comparison for one metric. Use a compact table when readers need to compare values, cases or checks. Explain the takeaway and state the scope, sample or conditions. For before-and-after evidence use matching inputs and label any missing baseline.

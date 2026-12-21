@@ -8,8 +8,8 @@
   },
   "plugins": [
     {
-      "name": "im-stupid",
-      "source": "./plugins/im-stupid"
+      "name": "show-me",
+      "source": "./plugins/show-me"
     }
   ]
 }

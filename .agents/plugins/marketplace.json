@@ -2,10 +2,10 @@
   "name": "plain-proof",
   "plugins": [
     {
-      "name": "im-stupid",
+      "name": "show-me",
       "source": {
         "source": "local",
-        "path": "./plugins/im-stupid"
+        "path": "./plugins/show-me"
       },
       "category": "Productivity",
       "policy": {

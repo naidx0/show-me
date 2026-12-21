@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-path = Path(__file__).resolve().parents[1] / "plugins/im-stupid/skills/im-stupid/scripts/pr_links.py"
+path = Path(__file__).resolve().parents[1] / "plugins/show-me/skills/show-me/scripts/pr_links.py"
 spec = importlib.util.spec_from_file_location("pr_links", path)
 links = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(links)

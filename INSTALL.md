@@ -1,6 +1,6 @@
 # Install Show Me
 
-Show Me was previously named I'm Stupid. Use the existing `im-stupid` plugin ID and skill command to install, update or invoke it.
+The plugin and skill ID is `show-me`. If you already use the old `im-stupid` plugin, refresh the `plain-proof` marketplace, remove the old plugin once, and install `show-me@plain-proof`. For a standalone copy, replace the old skill directory and update project instructions to use `show-me`.
 
 Use one method per host. Check installed skills and the `plain-proof` marketplace first. If this version is already present, verify it instead of installing another copy. Keep existing local installs and customizations unless the user asks to migrate. Use the agent's own profile. Do not change unrelated agents or shared project instructions.
 
@@ -9,24 +9,24 @@ Use one method per host. Check installed skills and the `plain-proof` marketplac
 With Node.js and a current Codex CLI, run the following in a terminal with Git read access.
 
 ```sh
-codex plugin marketplace add naidx0/im-stupid
-codex plugin add im-stupid@plain-proof
+codex plugin marketplace add naidx0/show-me
+codex plugin add show-me@plain-proof
 codex plugin list --marketplace plain-proof --json
 ```
 
-Check for `installed` and `enabled`. Open `/hooks` or Settings → Hooks to review the [SessionStart script](plugins/im-stupid/hooks/start.cjs). Leave trust decisions to the user. Start a fresh session. You can explicitly invoke `$im-stupid:im-stupid` even if automatic startup awaits review.
+Check for `installed` and `enabled`. Open `/hooks` or Settings → Hooks to review the [SessionStart script](plugins/show-me/hooks/start.cjs). Leave trust decisions to the user. Start a fresh session. You can explicitly invoke `$show-me:show-me` even if automatic startup awaits review.
 
 ## Claude Code
 
 With Node.js and a current Claude Code CLI, run the following.
 
 ```sh
-claude plugin marketplace add naidx0/im-stupid
-claude plugin install im-stupid@plain-proof
+claude plugin marketplace add naidx0/show-me
+claude plugin install show-me@plain-proof
 claude plugin list
 ```
 
-Start a fresh trusted session. Look for `/im-stupid:im-stupid` and check `/hooks` if the default is missing.
+Start a fresh trusted session. Look for `/show-me:show-me` and check `/hooks` if the default is missing.
 
 ## Private Git access or offline installation
 
@@ -34,17 +34,17 @@ If the CLI cannot access a private repo, clone it with the authorized GitHub CLI
 
 ## Other agents and skill-only installs
 
-Copy the **entire** [im-stupid directory](plugins/im-stupid/skills/im-stupid) from `plugins/im-stupid/skills/im-stupid` into one supported skills folder, preserving its name, scripts and features. Check that the destination does not already exist.
+Copy the **entire** [show-me directory](plugins/show-me/skills/show-me) from `plugins/show-me/skills/show-me` into one supported skills folder, preserving its name, scripts and features. Check that the destination does not already exist.
 
 | Agent | Example destination |
 |---|---|
-| [Codex](https://developers.openai.com/codex/skills) or [Cursor](https://cursor.com/docs/context/skills) | `~/.agents/skills/im-stupid/SKILL.md` |
-| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/im-stupid/SKILL.md` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/im-stupid/SKILL.md` |
+| [Codex](https://developers.openai.com/codex/skills) or [Cursor](https://cursor.com/docs/context/skills) | `~/.agents/skills/show-me/SKILL.md` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/show-me/SKILL.md` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/show-me/SKILL.md` |
 
 The shared `~/.agents/skills` folder can affect several tools. Prefer a host-specific folder if another host already uses the plugin. A standalone skill has no startup hook. To make the format the default, put the following in the agent's personal instructions, or in project instructions when the project owner wants that behavior for everyone.
 
-> Use im-stupid for work handoffs. Plan proof before edits. Lead with Result, then Scope with the prompt, issue or plan that explains why. Label inferred scope. Show inspectable visual Proof with brief notes on what the check covers. Use labeled diagrams for flows or decisions. Surface a concrete next step or question when something needs attention. Answer ordinary questions normally.
+> Use show-me for work handoffs. Plan proof before edits. Open with a compact What happened / Why table. Bold the outcome and cite the prompt, issue or plan that explains why. Label inferred scope. Follow with the strongest visual and brief notes on what was checked. Skip extra section headings. Use labeled diagrams for flows or decisions. Surface a concrete next step or question when something needs attention. Answer ordinary questions normally.
 
 For agents without skill support, use that paragraph as a lightweight fallback. They do not gain the bundled helpers automatically.
 
@@ -54,9 +54,9 @@ Start a new session. First verify the skill is listed. Then try the following wi
 
 > Wrap up this local page-load change. Old times were 220, 210, 200 ms. New times were 150, 160, 170 ms. Production hasn't been measured.
 
-Expect the result up front, scope attributed to the prompt, and a comparison with 3 samples per side, a median of 210 → 160 ms, a drop of 50 ms, and a sentence explaining that these local runs leave production performance unmeasured. Then ask “What is a median?” Expect a normal explanation. A good answer alone cannot prove hook activation. Check the host's hook status separately.
+Expect a compact opening table with a bold outcome and scope attributed to the prompt. Look for a comparison with 3 samples per side, a median of 210 → 160 ms, a drop of 50 ms, and a sentence explaining that these local runs leave production performance unmeasured. Then ask “What is a median?” Expect a normal explanation. A good answer alone cannot prove hook activation. Check the host's hook status separately.
 
-If the hook is unavailable, use the explicit skill name. Set `IM_STUPID_OFF=1` before launching the host to silence the hook. Ask for a detailed response whenever needed.
+If the hook is unavailable, use the explicit skill name. Set `SHOW_ME_OFF=1` before launching the host to silence the hook. Ask for a detailed response whenever needed.
 
 ## Updates and removal
 
@@ -64,8 +64,8 @@ For a Git-backed install, refresh the marketplace and verify the installed versi
 
 | Host | Refresh | Remove plugin |
 |---|---|---|
-| Codex | `codex plugin marketplace upgrade plain-proof` then `codex plugin add im-stupid@plain-proof` | `codex plugin remove im-stupid@plain-proof` |
-| Claude Code | `claude plugin marketplace update plain-proof` then `claude plugin update im-stupid@plain-proof` | `claude plugin uninstall im-stupid@plain-proof` |
+| Codex | `codex plugin marketplace upgrade plain-proof` then `codex plugin add show-me@plain-proof` | `codex plugin remove show-me@plain-proof` |
+| Claude Code | `claude plugin marketplace update plain-proof` then `claude plugin update show-me@plain-proof` | `claude plugin uninstall show-me@plain-proof` |
 
 If nothing else uses the marketplace, remove it with `codex plugin marketplace remove plain-proof` or `claude plugin marketplace remove plain-proof`.
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Show Me"
-  short_description: "See what changed and inspect the evidence."
-  default_prompt: "Use $im-stupid to show the result, cite the request, and put the proof before any next step."

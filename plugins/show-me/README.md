@@ -10,7 +10,7 @@ Keep this extracted folder somewhere permanent. Open a terminal here, beside thi
 
 ```sh
 codex plugin marketplace add .
-codex plugin add im-stupid@plain-proof
+codex plugin add show-me@plain-proof
 ```
 
 Open Codex and review the plugin's SessionStart command in `/hooks` or Settings → Hooks. It runs only after you trust it. Start a fresh session. Changes to the hook may need another review.
@@ -19,7 +19,7 @@ Open Codex and review the plugin's SessionStart command in `/hooks` or Settings 
 
 ```sh
 claude plugin marketplace add ./
-claude plugin install im-stupid@plain-proof
+claude plugin install show-me@plain-proof
 ```
 
 Start a new trusted session. Check `/hooks` if the startup instruction is missing. Your organization's policy may disable plugins or hooks.
@@ -28,7 +28,7 @@ Start a new trusted session. Check `/hooks` if the startup instruction is missin
 
 Ask “Summarize these local page-load measurements in ms. Old 220, 210, 200. New 150, 160, 170.” Expect the medians, 210 and 160 ms, with a 50 ms drop and a sentence explaining what the local check covers. Then ask “What is a median?” Expect an ordinary answer.
 
-If the default is unavailable, ask the agent to use the im-stupid skill explicitly. For a single exception, ask for a full explanation. To silence the hook, set IM_STUPID_OFF=1 in the host environment before launch. The skill remains available on request.
+If the default is unavailable, ask the agent to use the show-me skill explicitly. For a single exception, ask for a full explanation. To silence the hook, set SHOW_ME_OFF=1 in the host environment before launch. The skill remains available on request.
 
 ## Link a change to its proof
 
@@ -38,7 +38,7 @@ See the skill’s features/changes.md for capture setups and features/links.md f
 
 ## What runs
 
-Inspect plugins/im-stupid/hooks/start.cjs. It prints fixed instructions. It does not read your prompt, record your desktop, change project instructions or upload files. The agent still uses its normal tools and permissions. Review evidence for private information before sharing.
+Inspect plugins/show-me/hooks/start.cjs. It prints fixed instructions. It does not read your prompt, record your desktop, change project instructions or upload files. The agent still uses its normal tools and permissions. Review evidence for private information before sharing.
 
 The optional browser helper needs local Playwright, matching Chromium and the Playwright video encoder. It creates a local index.html next to its captures. Keep those files together. The numeric helper needs Python 3. No extra dependencies are required for inline tables and diagrams.
 
@@ -47,12 +47,12 @@ The optional browser helper needs local Playwright, matching Chromium and the Pl
 Run only the pair for the host you used. Remove the local folder after unregistering it.
 
 ```sh
-codex plugin remove im-stupid@plain-proof
+codex plugin remove show-me@plain-proof
 codex plugin marketplace remove plain-proof
 ```
 
 ```sh
-claude plugin uninstall im-stupid@plain-proof
+claude plugin uninstall show-me@plain-proof
 claude plugin marketplace remove plain-proof
 ```
 

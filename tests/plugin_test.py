@@ -21,38 +21,41 @@ class Plugin(unittest.TestCase):
             for manifest in manifests:
                 catalog = json.loads(manifest.read_text())
                 self.assertEqual(catalog["name"], "plain-proof")
-                source = catalog["plugins"][0]["source"]
+                entry = catalog["plugins"][0]
+                self.assertEqual(entry["name"], "show-me")
+                source = entry["source"]
                 rel = source["path"] if isinstance(source, dict) else source
-                self.assertEqual(market / rel, market / "plugins/im-stupid")
-                self.assertTrue((market / rel / "skills/im-stupid/SKILL.md").is_file())
-            plugin = market / "plugins/im-stupid"
+                self.assertEqual(market / rel, market / "plugins/show-me")
+                self.assertTrue((market / rel / "skills/show-me/SKILL.md").is_file())
+            plugin = market / "plugins/show-me"
+            for manifest in (".codex-plugin/plugin.json", ".claude-plugin/plugin.json"):
+                self.assertEqual(json.loads((plugin / manifest).read_text())["name"], "show-me")
             config = json.loads((plugin / "hooks/hooks.json").read_text())["hooks"]
             self.assertEqual(list(config), ["SessionStart"])
             command = config["SessionStart"][0]["hooks"][0]["command"]
-            for disabled in ("0", "1"):
-                env = dict(os.environ, CLAUDE_PLUGIN_ROOT=str(plugin), IM_STUPID_OFF=disabled)
+            for current, legacy in (("0", "0"), ("1", "0"), ("0", "1")):
+                env = dict(os.environ, CLAUDE_PLUGIN_ROOT=str(plugin),
+                           SHOW_ME_OFF=current, IM_STUPID_OFF=legacy)
                 result = subprocess.run(command, shell=True, cwd=temp, env=env, check=True,
                                         text=True, input='{"hook_event_name":"SessionStart"}',
                                         capture_output=True)
                 self.assertEqual(result.stderr, "")
-                if disabled == "1":
+                if "1" in (current, legacy):
                     self.assertEqual(result.stdout, "")
                 else:
                     hook = json.loads(result.stdout)["hookSpecificOutput"]
                     self.assertEqual(hook["hookEventName"], "SessionStart")
-                    self.assertIn("im-stupid", hook["additionalContext"])
+                    self.assertIn("show-me", hook["additionalContext"])
                     context = hook["additionalContext"]
                     self.assertLess(len(context), 1100)
                     self.assertNotRegex(context, r"(?i)\b(?:aim for|cap [^.]*)\s*\d+\s+words\b")
-                    labels = ("Result:", "Scope:", "Proof:", "Next or Question:")
-                    for label in labels:
-                        self.assertIn(label, context)
-                    positions = [context.index(label) for label in labels]
-                    self.assertEqual(positions, sorted(positions))
-                    scope_guidance = context[positions[1]:positions[2]]
-                    self.assertIn("prompt, issue, or plan", scope_guidance)
-                    self.assertIn("inferred scope", scope_guidance)
-                    self.assertIn("Show Me", context)
+                    self.assertNotRegex(context, r"(?:^|\. )(?:Result|Scope|Proof|Next):")
+                    table = context.index("What happened and Why")
+                    visual = context.index("strongest visual")
+                    self.assertLess(table, visual)
+                    self.assertIn("Bold the actual outcome", context)
+                    self.assertIn("prompt, issue, or plan", context[table:visual])
+                    self.assertIn("inferred scope", context[table:visual])
 
 
 if __name__ == "__main__":
