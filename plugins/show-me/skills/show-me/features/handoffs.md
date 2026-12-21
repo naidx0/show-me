@@ -15,10 +15,9 @@ flowchart TD
     B -->|Cancel| D[Settings shows no new connection]
 ```
 
-| Staging check | Observed |
-|---|---|
-| Approve, then reload | Same workspace still listed |
-| Cancel | Returned to Settings with no new connection |
+- **Staging passed** · Approved connection survived reload.
+- Cancel returned to Settings without adding a workspace.
+- Production smoke check pending · Rollout hasn't started.
 
 **Next** · After rollout, connect one test workspace in production and verify that it survives a reload.
 
@@ -41,8 +40,7 @@ flowchart TD
 |---|---|
 | **Implemented locally** · The ID filter returned the same ordered results with less work. | Benchmark prompt asked to speed up the ID filter while preserving results. |
 
-**42.45 ms → 0.064 ms** median, 12 samples per version.
-
+- **42.45 ms → 0.064 ms** median · 12 samples per version.
 - Same 10,000 IDs and 1,200 lookups. Timing includes building the set.
 - Order and duplicates matched. Production latency remains unmeasured.
 - [Raw samples and benchmark command.]
