@@ -1,6 +1,6 @@
 ---
 name: show-me
-description: "Give a Show Me handoff with the result, request source and visual evidence. Use for work wrap-ups, PR handoffs, requests to show what changed, or project instructions enabling Show Me (formerly I'm Stupid). Start before edits to preserve the baseline. Skip ordinary questions and honor requests for a different format."
+description: "Give a Show Me handoff with the result, request source and visual evidence. Use for work wrap-ups, PR handoffs, status pings during long tasks, requests to show what changed, or project instructions enabling Show Me (formerly I'm Stupid). Start before edits to preserve the baseline. Skip ordinary questions and honor requests for a different format."
 ---
 
 # Show Me
@@ -9,7 +9,7 @@ Make the result easy to check and give the reader enough context to respond. Use
 
 With the plugin's SessionStart hook enabled, use this format by default for work handoffs. Without hooks, users can opt in through AGENTS.md or CLAUDE.md.
 
-> Use show-me for work handoffs. Plan evidence before editing. Use a compact outcome-and-request table, then visual evidence, short notes, and any meaningful next step or decision.
+> Use show-me for work handoffs. Plan evidence before editing. Open with a Finish / Source & Scope table, then the visual, then proof bullets with why this approach and what is unverified. Add Risk / Undo only for stateful work and one Next or Ask only when real. Send intermediate updates as a one or two line status ping.
 
 ## Launch
 
@@ -42,20 +42,48 @@ python3 "$SKILL/scripts/pr_links.py" --list-jobs
 
 ## The handoff
 
-Use one compact table at the top, with a bold outcome in the Finish cell. Link the PR, check, or artifact that establishes it. Put the request and its source in the neighboring cell.
+Fill the slots in this order. A conditional slot with nothing real to say is left out, with no placeholder.
 
-| Finish | Why |
+| Slot | When | What goes in it |
+|---|---|---|
+| **Finish / Source & Scope** | Every handoff | Bold outcome and its PR, commit or artifact link on the left. **From:** and **Scope:** on the right. |
+| **Visual** | Whenever one fits | Before/After stills, playable clip, chart, inline HTML or small Mermaid flow, before any bullets. |
+| **Proof** | Every handoff | One parent bullet per claim, with **Why this approach**, **Checked** and **Unverified** indented underneath. |
+| **Risk / Undo** | Stateful or high-impact work | One line on what could regress and the exact way back. |
+| **Next** or **Ask** | Only when real | One concrete move, or one question that says what each choice changes. |
+
+```markdown
+| Finish | Source & Scope |
 |---|---|
-| **Merged** · Settings now lists the connected workspace. [PR] | Requested in the setup ticket so the connection is visible after reload. [Request] |
+| **Merged** · Settings lists the connected workspace. [PR] | **From:** [Setup ticket] · **Scope:** Linking only. Unlinking is a separate ticket. |
+```
 
-These links are placeholders. Use links the reader can open. If the prompt is the source, quote or paraphrase it briefly and name the chat. Label inferred scope and say when the source is unavailable. Distinguish merge, rollout, and verification. For hosts that cannot render tables, use two plain lines with the same information.
+These links are placeholders. Use links the reader can open. Never give a remote reader a `file://` or machine path.
 
-Place the strongest visual directly below the table when it fits. When there is no useful visual, go straight to short proof bullets without an intro paragraph or heading. Add bullets below a visual only if they give the reader evidence the visual cannot show. Name each proof item in a top-level bullet. Put its observations, checks, and gaps in indented sub-bullets, one fact per line. Keep a material reason under the item it explains. Bold findings or blockers that change the takeaway and keep check links beside their claims. When a concrete follow-up or decision remains, end with one **Next** line that says what should happen or asks the question plainly.
+- **From** names where the instruction was given, such as Chat, a ticket, or the CI run that failed. Use **Inferred** when nobody asked for it, and say what it was inferred from. Say so when the source is unavailable.
+- **Scope** is one line on the boundary. Name what was deliberately left out if a reader might expect it.
+- **Finish** distinguishes local, opened, merged and deployed.
+- **Why this approach** is one line on what decided it, such as the alternative it beat, a constraint or an existing pattern. Never invent a rejected alternative. When wrapping up work you didn't do, take the reason from the record or say it wasn't recorded.
+- **Checked** gives the command or action, its observed result and a link. **Unverified** names each known gap. Drop that line only when there is no gap.
+- **Risk / Undo** applies to migrations, stored data, permissions, billing, deployments, external sends and shared config. Skip it on small UI, copy and docs changes. A code revert doesn't restore data or recall a message, so say what does. Label an undo path you haven't rehearsed as untested.
+- **Next** and **Ask** are alternatives. Use one, last, on its own line. If the work is finished, stop after the proof.
+
+Bold any finding or blocker that changes the takeaway. Add bullets below a visual only for what it cannot show. For hosts that cannot render tables, use two plain lines with the same information.
+
+### Status pings
+
+While work is still running, send one or two plain lines and no table.
+
+> **Status ping:** Lint is fixed and pushed. Two of three CI jobs are green, Windows is still running.
+
+Say what moved and what you're waiting on. Send the full card once, when the work is done. If you're blocked or need a decision, use **Ask** so it doesn't get buried in a ping.
+
+### Evidence
 
 - **Show the change.** Use native cards, playable clips, paired screenshots or an inspectable diff. For flows, state changes, handoffs and failure branches, lead with a small diagram. Label arrows with what happens and explain the changed path or last verified boundary in a sentence below. Pair implemented flows with a real check. See [diagram examples](features/flow.md).
 - **Match the proof to the question.** Use a one-line comparison for one metric. Use a compact table when readers need to compare values, cases or checks. Explain the takeaway and state the scope, sample or conditions. For before-and-after evidence use matching inputs and label any missing baseline.
 - **Make it inspectable.** Put relevant links beside the claim, such as a recording, query, file, [PR, matching CI job or exact test](features/links.md). Keep revision, check and exit code visible where relevant. Link detailed logs for inspection. Label local evidence and use links the reader can open. Never publish evidence to obtain a link.
-- **Leave the reader something concrete to respond to.** Put a material caveat beside the result. If follow-up remains after authorized work is done, say what it would verify. If a real choice needs the reader, ask one focused question and say what it changes. When blocked, lead with the failed step and what would unblock it. Skip empty sections and generic offers.
+- **Leave the reader something concrete to respond to.** Put a material caveat beside the result. If follow-up remains after authorized work is done, say what it would verify. When blocked, lead with the failed step and what would unblock it. Skip empty sections and generic offers.
 
 Keep the explanation proportional. Honor requests for full detail, code only, structured output or no media. Ordinary questions get a direct answer. See [worked handoffs](features/handoffs.md).
 

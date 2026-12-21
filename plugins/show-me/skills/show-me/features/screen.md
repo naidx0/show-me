@@ -27,4 +27,4 @@ Example with attachments present
 >
 > **Before** · **After** · **Watch Add item**
 >
-> Next, open the cart and check the quantity.
+> **Next** · Open the cart and check the quantity.

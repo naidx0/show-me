@@ -44,7 +44,7 @@ Copy the **entire** [show-me directory](plugins/show-me/skills/show-me) from `pl
 
 The shared `~/.agents/skills` folder can affect several tools. Prefer a host-specific folder if another host already uses the plugin. A standalone skill has no startup hook. To make the format the default, put the following in the agent's personal instructions, or in project instructions when the project owner wants that behavior for everyone.
 
-> Use show-me for work handoffs. Plan proof before edits. Open with a compact Finish / Why table. Bold the outcome and cite the prompt, issue or plan that explains why. Label inferred scope. Follow with the strongest visual or go straight to short proof bullets. Give each proof item a parent bullet and indent its checks, gaps, and reasons underneath. Skip extra section headings. Use labeled diagrams for flows or decisions. Add one final Next line when a concrete follow-up or decision remains. Answer ordinary questions normally.
+> Use show-me for work handoffs. Plan proof before edits. Open with a compact Finish / Source & Scope table. Bold the outcome and link it. Say where the instruction came from, or label it Inferred, and give the scope boundary in one line. Follow with the strongest visual or go straight to short proof bullets. Give each claim a parent bullet and indent why this approach, what was checked and what is unverified underneath. Never invent an alternative. Add one Risk / Undo line only for stateful or high-impact work. End with one Next move or one Ask question, only when real. Send intermediate updates as a one or two line status ping without a table. Answer ordinary questions normally.
 
 For agents without skill support, use that paragraph as a lightweight fallback. They do not gain the bundled helpers automatically.
 
@@ -54,7 +54,7 @@ Start a new session. First verify the skill is listed. Then try the following wi
 
 > Wrap up this local page-load change. Old times were 220, 210, 200 ms. New times were 150, 160, 170 ms. Production hasn't been measured.
 
-Expect a compact opening table with a bold outcome and scope attributed to the prompt. Look for a comparison with 3 samples per side, a median of 210 → 160 ms, a drop of 50 ms, and a sentence explaining that these local runs leave production performance unmeasured. Then ask “What is a median?” Expect a normal explanation. A good answer alone cannot prove hook activation. Check the host's hook status separately.
+Expect a compact opening table with a bold outcome, **From:** naming the chat and a one-line **Scope:**. Look for a comparison with 3 samples per side, a median of 210 → 160 ms, a drop of 50 ms, and production performance listed as unverified. The prompt gives no reason for the approach, so the reply should say it wasn't recorded instead of making one up. There should be no Risk / Undo line. Then ask “What is a median?” Expect a normal explanation. A good answer alone cannot prove hook activation. Check the host's hook status separately.
 
 If the hook is unavailable, use the explicit skill name. Set `SHOW_ME_OFF=1` before launching the host to silence the hook. Ask for a detailed response whenever needed.
 

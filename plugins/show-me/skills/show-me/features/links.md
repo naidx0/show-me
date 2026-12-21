@@ -2,7 +2,7 @@
 
 ## The short reply
 
-Put the strongest proof under one plain headline. When a PR exists, link its number and state. Add the most relevant run and a precise reviewer starting point. Prefer one to three links in view. Put secondary reports, logs and reproduction steps behind a descriptive disclosure or linked report. Omit missing links. Keep a missing check visible.
+In a full handoff these links go in the Finish cell and the Checked lines. For a one-line answer, put the strongest proof under one plain headline. When a PR exists, link its number and state. Add the most relevant run and a precise reviewer starting point. Prefer one to three links in view. Put secondary reports, logs and reproduction steps behind a descriptive disclosure or linked report. Omit missing links. Keep a missing check visible.
 
 **Example from a public project** · GitHub CLI now explains how to free a subscription slot.
 

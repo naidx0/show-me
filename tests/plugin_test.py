@@ -50,16 +50,46 @@ class Plugin(unittest.TestCase):
                     self.assertLess(len(context), 1100)
                     self.assertNotRegex(context, r"(?i)\b(?:aim for|cap [^.]*)\s*\d+\s+words\b")
                     self.assertNotRegex(context, r"(?:^|\. )(?:Result|Scope|Proof|Next):")
-                    table = context.index("Finish and Why")
+                    table = context.index("Finish and Source & Scope")
                     visual = context.index("strongest visual")
                     self.assertLess(table, visual)
                     self.assertIn("Bold the actual outcome", context)
-                    self.assertIn("prompt, issue, or plan", context[table:visual])
-                    self.assertIn("inferred scope", context[table:visual])
+                    for part in ("**From:**", "chat, ticket, CI run, or Inferred", "**Scope:**"):
+                        self.assertIn(part, context[table:visual])
                     self.assertIn("If no visual fits, go straight to proof bullets.", context)
                     self.assertIn("parent bullet", context)
                     self.assertIn("indented sub-bullets", context)
-                    self.assertGreater(context.index("**Next**"), visual)
+                    order = [context.index(part) for part in (
+                        "strongest visual", "**Why this approach**", "**Checked**", "**Unverified**",
+                        "**Risk / Undo**", "**Next**", "**Ask**", "**Status ping:**")]
+                    self.assertEqual(order, sorted(order))
+                    self.assertIn("only for stateful or high-impact work", context)
+
+    def test_examples_follow_the_card(self):
+        skill = ROOT / "plugins/show-me/skills/show-me"
+        examples = (skill / "features/handoffs.md").read_text().split("\n## ")[1:]
+        cards = [text for text in examples if "| Finish |" in text]
+        pings = [text for text in examples if "| Finish |" not in text]
+        self.assertTrue(cards)
+        self.assertTrue(pings)
+        readme = (ROOT / "README.md").read_text()
+        cards.append(readme.split("## What it looks like")[1].split("Migrations, deployments")[0])
+        for text in cards:
+            with self.subTest(text.splitlines()[0]):
+                parts = ["| Finish | Source & Scope |", "**From:**", "**Scope:**",
+                         "  - **Why this approach:**", "  - **Checked:**", "  - **Unverified:**"]
+                order = [text.index(part) for part in parts]
+                self.assertEqual(order, sorted(order))
+                endings = [line for line in text.splitlines() if line.startswith(("**Next**", "**Ask**"))]
+                self.assertEqual(len(endings), 1)
+                self.assertEqual(text.strip().splitlines()[-1], endings[0])
+        risky = [text.splitlines()[0] for text in cards if "**Risk / Undo:**" in text]
+        self.assertEqual(risky, ["Merged cloud connection"])
+        for text in pings:
+            self.assertIn("**Status ping:**", text)
+            self.assertNotIn("|", text)
+        for path in [ROOT / "README.md", ROOT / "INSTALL.md", *(ROOT / "plugins").rglob("*.md")]:
+            self.assertNotRegex(path.read_text(), r"Finish (?:\||/) Why")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Show Me
 
-A local plugin for Codex and Claude Code. After setup, give your agent a normal task. A session-start hook asks it to show the result, cite why the work was requested, and put visual evidence before short notes and any next decision. Ordinary questions keep their usual format. The model decides how to answer. The plugin never intercepts or rewrites messages.
+A local plugin for Codex and Claude Code. After setup, give your agent a normal task. A session-start hook asks it to show the result, say where the request came from and what was in scope, and put visual evidence before short notes and any next decision. Ordinary questions keep their usual format. The model decides how to answer. The plugin never intercepts or rewrites messages.
 
 ## Install
 
@@ -26,7 +26,7 @@ Start a new trusted session. Check `/hooks` if the startup instruction is missin
 
 ## Try it
 
-Ask “Summarize these local page-load measurements in ms. Old 220, 210, 200. New 150, 160, 170.” Expect the medians, 210 and 160 ms, with a 50 ms drop and a sentence explaining what the local check covers. Then ask “What is a median?” Expect an ordinary answer.
+Ask “Summarize these local page-load measurements in ms. Old 220, 210, 200. New 150, 160, 170.” Expect the medians, 210 and 160 ms, with a 50 ms drop and a note on what the local check leaves unverified. Then ask “What is a median?” Expect an ordinary answer.
 
 If the default is unavailable, ask the agent to use the show-me skill explicitly. For a single exception, ask for a full explanation. To silence the hook, set SHOW_ME_OFF=1 in the host environment before launch. The skill remains available on request.
 

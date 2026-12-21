@@ -2,25 +2,28 @@
 
 **See what your agent changed and check it for yourself.**
 
-Show Me gives Codex, Claude Code, and other agents a format for handing back finished work. You get the outcome, the request it answers, and something you can inspect: a screenshot, a recording, a diagram, or the exact check.
+Show Me gives Codex, Claude Code, and other agents a format for handing back finished work. You get the outcome, where the request came from, and something you can inspect: a screenshot, a recording, a diagram, or the exact check.
 
 [Install](#install) · [See more examples](plugins/show-me/skills/show-me/features/handoffs.md) · [Read the skill](plugins/show-me/skills/show-me/SKILL.md)
 
 ## What it looks like
 
-| Finish | Why |
+| Finish | Source & Scope |
 |---|---|
-| **Save now shows “Saved” when clicked.** | The demo prompt asked for a more visible Save button and a confirmation after clicking it. |
+| **Save now shows “Saved” when clicked.** | **From:** Chat · **Scope:** Button color and click feedback. Storage isn't included. |
 
 | Before | After |
 |---|---|
 | ![Profile settings with a gray Save button](docs/before-light.png) | ![The same profile settings with a blue Save button](docs/after-light.png) |
 
-- **Local browser check**
-  - Clicking Save displayed “Saved” beside the button.
-  - The demo has no storage, so persistence is unverified.
+- **Save button**
+  - **Why this approach:** Text beside the button keeps the confirmation next to the click without adding a toast.
+  - **Checked:** Clicking Save in a local browser displayed “Saved” beside the button.
+  - **Unverified:** Persistence. The demo has no storage.
 
 **Next** · Once storage is wired up, save a new name and check that it survives a reload.
+
+Migrations, deployments and other stateful work also get a **Risk / Undo** line with the way back. If you need to decide something, the last line is one **Ask**. Updates along the way stay to a line or two.
 
 ## Install
 
