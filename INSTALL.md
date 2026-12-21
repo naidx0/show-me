@@ -44,7 +44,7 @@ Copy the **entire** [show-me directory](plugins/show-me/skills/show-me) from `pl
 
 The shared `~/.agents/skills` folder can affect several tools. Prefer a host-specific folder if another host already uses the plugin. A standalone skill has no startup hook. To make the format the default, put the following in the agent's personal instructions, or in project instructions when the project owner wants that behavior for everyone.
 
-> Use show-me for work handoffs. Plan proof before edits. Open with a compact Finish / Why table. Bold the outcome and cite the prompt, issue or plan that explains why. Label inferred scope. Follow with the strongest visual or go straight to short proof bullets. Put checks, gaps, and reasons for consequential choices on separate lines. Skip extra section headings. Use labeled diagrams for flows or decisions. Add one final Next line when a concrete follow-up or decision remains. Answer ordinary questions normally.
+> Use show-me for work handoffs. Plan proof before edits. Open with a compact Finish / Why table. Bold the outcome and cite the prompt, issue or plan that explains why. Label inferred scope. Follow with the strongest visual or go straight to short proof bullets. Give each proof item a parent bullet and indent its checks, gaps, and reasons underneath. Skip extra section headings. Use labeled diagrams for flows or decisions. Add one final Next line when a concrete follow-up or decision remains. Answer ordinary questions normally.
 
 For agents without skill support, use that paragraph as a lightweight fallback. They do not gain the bundled helpers automatically.
 

@@ -18,8 +18,10 @@ See what changed, inspect the evidence and understand what needs your attention.
 |---|---|
 | ![Profile with a gray Save button](docs/before-light.png) | ![Profile with a blue Save button](docs/after-light.png) |
 
-- Same form before and after. Clicking Save now shows “Saved” beside the button.
-- The local demo has no storage.
+- **Local demo**
+  - Same form before and after.
+  - Clicking Save shows “Saved” beside the button.
+  - The demo has no storage.
 
 **Next** · Once storage is connected, reload the page and check that the edited name survives.
 

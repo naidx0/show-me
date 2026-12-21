@@ -15,9 +15,11 @@ flowchart TD
     B -->|Cancel| D[Settings shows no new connection]
 ```
 
-- **Staging passed** · Approved connection survived reload.
-- Cancel returned to Settings without adding a workspace.
-- Production smoke check pending · Rollout hasn't started.
+- **Staging checks passed**
+  - Approve → reload → same workspace listed.
+  - Cancel → returned to Settings with no new workspace.
+- **Production smoke check pending**
+  - Rollout hasn't started.
 
 **Next** · After rollout, connect one test workspace in production and verify that it survives a reload.
 
@@ -29,8 +31,10 @@ flowchart TD
 
 [Matched Before and After screenshots and the playable click recording.]
 
-- Same form in both screenshots. The button changed from gray to blue.
-- The clip shows “Saved” beside the button after a click. The local fixture has no storage.
+- **Local demo**
+  - Matched screenshots show the gray button turn blue.
+  - The clip shows “Saved” after the click.
+  - The fixture has no storage.
 
 **Next** · Once storage is connected, reload after editing and saving the display name. Check that the value stays.
 
@@ -40,7 +44,9 @@ flowchart TD
 |---|---|
 | **Implemented locally** · The ID filter returned the same ordered results with less work. | Benchmark prompt asked to speed up the ID filter while preserving results. |
 
-- **42.45 ms → 0.064 ms** median · 12 samples per version.
-- Same 10,000 IDs and 1,200 lookups. Timing includes building the set.
-- Order and duplicates matched. Production latency remains unmeasured.
-- [Raw samples and benchmark command.]
+- **Local benchmark**
+  - **42.45 ms → 0.064 ms** median across 12 samples per version.
+  - Same 10,000 IDs and 1,200 lookups, including set creation.
+  - Order and duplicates matched.
+  - Production latency remains unmeasured.
+  - [Raw samples and benchmark command.]

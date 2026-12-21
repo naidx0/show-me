@@ -57,7 +57,8 @@ class Plugin(unittest.TestCase):
                     self.assertIn("prompt, issue, or plan", context[table:visual])
                     self.assertIn("inferred scope", context[table:visual])
                     self.assertIn("If no visual fits, go straight to proof bullets.", context)
-                    self.assertIn("short reason for consequential choices or omissions", context)
+                    self.assertIn("parent bullet", context)
+                    self.assertIn("indented sub-bullets", context)
                     self.assertGreater(context.index("**Next**"), visual)
 
 
