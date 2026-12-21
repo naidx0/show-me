@@ -1,47 +1,75 @@
 # Show Me
 
-See what changed, inspect the evidence and understand what needs your attention. Install or invoke it as `show-me`.
+**See what your agent changed and check it for yourself.**
 
-## Give this to your agent
+Show Me gives Codex, Claude Code, and other agents a format for handing back finished work. You get the outcome, the request it answers, and something you can inspect: a screenshot, a recording, a diagram, or the exact check.
 
-> Install Show Me from https://github.com/naidx0/show-me for this agent. Follow INSTALL.md for your host. Check for an existing copy first. Use it by default for work handoffs, keep ordinary questions normal, and run the smoke test. Tell me what loaded and whether I need to review a hook.
+[Install](#install) · [See more examples](plugins/show-me/skills/show-me/features/handoffs.md) · [Read the skill](plugins/show-me/skills/show-me/SKILL.md)
 
-[Installation and updates](INSTALL.md) · [Read the skill](plugins/show-me/skills/show-me/SKILL.md) · [Inspect the startup hook](plugins/show-me/hooks/start.cjs)
-
-## Example handoff
+## What it looks like
 
 | Finish | Why |
 |---|---|
-| **Implemented locally** · Save shows “Saved” when clicked. | The demo request asked for a more visible Save button and an acknowledgment on click. |
+| **Save now shows “Saved” when clicked.** | The demo prompt asked for a more visible Save button and a confirmation after clicking it. |
 
 | Before | After |
 |---|---|
-| ![Profile with a gray Save button](docs/before-light.png) | ![Profile with a blue Save button](docs/after-light.png) |
+| ![Profile settings with a gray Save button](docs/before-light.png) | ![The same profile settings with a blue Save button](docs/after-light.png) |
 
-- **Local demo**
-  - Same form before and after.
-  - Clicking Save shows “Saved” beside the button.
-  - The demo has no storage.
+- **Local browser check**
+  - Clicking Save displayed “Saved” beside the button.
+  - The demo has no storage, so persistence is unverified.
 
-**Next** · Once storage is connected, reload the page and check that the edited name survives.
+**Next** · Once storage is wired up, save a new name and check that it survives a reload.
 
-[More worked handoffs](plugins/show-me/skills/show-me/features/handoffs.md)
+## Install
 
-## What you get
+Give your agent this prompt:
 
-| Change | Proof |
+> Install Show Me from https://github.com/naidx0/show-me. Follow INSTALL.md for this host and run the smoke test. Tell me whether I need to review the startup hook.
+
+Or run the commands for your host. Both plugin installs use Node.js.
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```sh
+codex plugin marketplace add naidx0/show-me
+codex plugin add show-me@plain-proof
+```
+
+Invoke it with `$show-me:show-me`. For automatic handoffs, review the SessionStart hook in `/hooks` and start a fresh session.
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+```sh
+claude plugin marketplace add naidx0/show-me
+claude plugin install show-me@plain-proof
+```
+
+Start a fresh session and invoke `/show-me:show-me`. Check `/hooks` if the default handoff doesn't show up.
+
+</details>
+
+[Cursor, OpenCode, and standalone setup](INSTALL.md#other-agents-and-skill-only-installs) · [Updating from I'm Stupid](INSTALL.md) · [Smoke test](INSTALL.md#smoke-test)
+
+## Give it a task
+
+Ask normally. Name the evidence you want before the agent starts, so it can capture a real baseline.
+
+> Fix the mobile layout on the settings page. Show before and after with the same viewport and data, then link the regression check.
+
+| If you want to know… | Ask to see… |
 |---|---|
-| Interface or interaction | Matched screenshots or a short clip showing the action and result |
-| Performance, cost or quality | Before, after, sample sizes and signed difference |
-| Backend or design | Small Mermaid diagram with the last verified step |
-| Pull request | PR, matching CI job and exact test lines when available |
+| What changed on screen? | Same screen, same state, before and after. |
+| Does the interaction work? | A short clip of the action and result. For a save, check again after reload. |
+| How much faster is it? | Before and after on the same workload, with units and sample counts. |
+| Where does the request go? | A small diagram with labeled arrows and a check for the changed path. |
+| What did this PR verify? | The PR, the CI job for its revision, and the exact regression test. |
 
-[19 capture examples](plugins/show-me/skills/show-me/features/changes.md) · [Review links and PR template](plugins/show-me/skills/show-me/features/links.md)
+[19 ways to capture proof](plugins/show-me/skills/show-me/features/changes.md) · [PR link guide and template](plugins/show-me/skills/show-me/features/links.md)
 
-The plugin adds a short instruction when the session starts. The agent chooses the evidence. It can still miss the format. The hook itself never records the screen, reads prompts, uploads files or edits your project.
-
-## Sharing
-
-Each machine, remote workspace or isolated agent needs access to this repo or a copy of the plugin. For a private repo, use an account with read access. Never send credentials in chat. An authorized recipient can also install from a GitHub source ZIP, including the hidden marketplace directories.
-
-For work across agents, pass along the tested commit ID, the evidence link and what remains unverified. Recheck the revision before reusing another agent's proof.
+The [startup hook](plugins/show-me/hooks/start.cjs) passes fixed instructions to the agent. Your agent uses its existing tools and permissions to collect evidence. Ordinary questions keep their usual format.
