@@ -1,10 +1,10 @@
 {
   "name": "im-stupid",
-  "version": "0.4.0",
-  "description": "QuickView shows what changed, the evidence and what needs your attention.",
+  "version": "0.4.1",
+  "description": "Show Me shows what changed, the evidence and what needs your attention.",
   "skills": "./skills/",
   "interface": {
-    "displayName": "QuickView",
+    "displayName": "Show Me",
     "shortDescription": "See what changed and inspect the evidence."
   }
 }

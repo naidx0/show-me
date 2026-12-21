@@ -1,6 +1,6 @@
-# QuickView
+# Show Me
 
-A local plugin for Codex and Claude Code. After setup, give your agent a normal task. A session-start hook asks it to show what changed, explain the evidence, and surface a useful next step or decision. Ordinary questions keep their usual format. The model decides how to answer. The plugin never intercepts or rewrites messages.
+A local plugin for Codex and Claude Code. After setup, give your agent a normal task. A session-start hook asks it to show the result, cite why the work was requested, and put visual evidence before short notes and any next decision. Ordinary questions keep their usual format. The model decides how to answer. The plugin never intercepts or rewrites messages.
 
 ## Install
 

@@ -1,22 +1,29 @@
-# QuickView
+# Show Me
 
-See what changed, inspect the evidence and understand what needs your attention. QuickView is the new name for I'm Stupid. Existing installations use the same plugin ID.
+See what changed, inspect the evidence and understand what needs your attention. Show Me is the new name for I'm Stupid. Existing installations use the same plugin ID.
 
 ## Give this to your agent
 
-> Install QuickView from https://github.com/naidx0/im-stupid for this agent. Follow INSTALL.md for your host. Check for an existing copy first. Use it by default for work handoffs, keep ordinary questions normal, and run the smoke test. Tell me what loaded and whether I need to review a hook.
+> Install Show Me from https://github.com/naidx0/im-stupid for this agent. Follow INSTALL.md for your host. Check for an existing copy first. Use it by default for work handoffs, keep ordinary questions normal, and run the smoke test. Tell me what loaded and whether I need to review a hook.
 
 [Installation and updates](INSTALL.md) · [Read the skill](plugins/im-stupid/skills/im-stupid/SKILL.md) · [Inspect the startup hook](plugins/im-stupid/hooks/start.cjs)
 
 ## Example handoff
 
-**Save now stands out and confirms your click.**
+**Result** · Implemented locally. Save now stands out and confirms your click.
+
+**Scope** · Demo request to make Save easier to spot and acknowledge the click.
+
+**Proof**
 
 | Before | After |
 |---|---|
 | ![Profile with a gray Save button](docs/before-light.png) | ![Profile with a blue Save button](docs/after-light.png) |
 
-The screenshots show the button change on the same form. In the local demo, clicking Save showed “Saved” beside the button. The demo has no storage. Once storage is connected, reload the page and check that the edited name survives.
+- Same form before and after. Clicking Save now shows “Saved” beside the button.
+- The local demo has no storage.
+
+**Next** · Once storage is connected, reload the page and check that the edited name survives.
 
 [More worked handoffs](plugins/im-stupid/skills/im-stupid/features/handoffs.md)
 

@@ -1,19 +1,19 @@
 ---
 name: im-stupid
-description: "Give a QuickView handoff with the result, visual evidence and enough explanation to review finished work. Use for work wrap-ups, PR handoffs, requests to show what changed, or project instructions enabling QuickView (formerly I'm Stupid). Start before edits to preserve the baseline. Skip ordinary questions and honor requests for a different format."
+description: "Give a Show Me handoff with the result, request source and visual evidence. Use for work wrap-ups, PR handoffs, requests to show what changed, or project instructions enabling Show Me (formerly I'm Stupid). Start before edits to preserve the baseline. Skip ordinary questions and honor requests for a different format."
 ---
 
-# QuickView
+# Show Me
 
 Make the result easy to check and give the reader enough context to respond. Use one style for handoffs and scale the explanation to the work. Stay in the assigned folder. Stop gathering once each claim is supported or marked unverified.
 
 With the plugin's SessionStart hook enabled, use this format by default for work handoffs. Without hooks, users can opt in through AGENTS.md or CLAUDE.md.
 
-> Use im-stupid for work handoffs. Plan evidence before editing. Show the result and proof, explain what changed, and surface any meaningful next step or decision.
+> Use im-stupid for work handoffs. Plan evidence before editing. Report the result, scope and request source, visual proof, and any meaningful next step or decision.
 
 ## Launch
 
-Identify the one thing the person should now be able to see or do. Pick the proof below **before changing anything**. Capture the old state or keep its exact revision and inputs. Use the project's verification skill or existing harness first. For a wrap-up of prior work, use supplied evidence and respect read-only requests.
+Identify what the person asked for and where it was recorded. Note any inferred scope. Identify the behavior that would satisfy that request. Pick the proof below **before changing anything**. Capture the old state or keep its exact revision and inputs. Use the project's verification skill or existing harness first. For a wrap-up of prior work, use supplied evidence and respect read-only requests.
 
 ## Doctor
 
@@ -42,14 +42,19 @@ python3 "$SKILL/scripts/pr_links.py" --list-jobs
 
 ## The handoff
 
-Open with the result in the reader's words. Put the strongest evidence immediately below. Then explain what changed, why it matters, and what the evidence actually verifies. A small fix may take a few sentences. For work with several moving parts, use short paragraphs or bullets so each point has room.
+Use this order. The result and scope can each fit on one line. Keep the explanation in short notes under the visual.
+
+1. **Result.** Start with the actual state and the observable outcome. Say merged, shipped, implemented locally, proposed, or blocked as appropriate. Link a PR or deployment when one establishes that state. Merge and rollout are separate states.
+2. **Scope.** Say why the work was done and where that came from. Link the prompt, issue, approved plan or implementation phase when accessible. Otherwise cite its title or briefly paraphrase the request, such as “Requested in this chat to keep connected workspaces visible after reload.” Label inferred scope as inferred and identify a missing source plainly. A test or commit proves what happened. The request source establishes why it was in scope.
+3. **Proof.** Put the strongest visual here, then add short notes that connect the observed behavior to the request. Show what was checked and which environment or revision it covers. Put any gap beside the claim. Prefer a few bullets when the evidence needs explanation.
+4. **Next** or **Question.** Include a concrete follow-up or an actual decision the reader needs to make. Say what it would verify or change. Skip this line when everything relevant is settled.
 
 - **Show the change.** Use native cards, playable clips, paired screenshots or an inspectable diff. For flows, state changes, handoffs and failure branches, lead with a small diagram. Label arrows with what happens and explain the changed path or last verified boundary in a sentence below. Pair implemented flows with a real check. See [diagram examples](features/flow.md).
-- **Match the proof to the question.** Use a one-line comparison for one metric. Use a table when readers need to compare several values, dimensions or cases. Explain the takeaway and state the scope, sample or conditions. For before-and-after evidence use matching inputs and label any missing baseline.
+- **Match the proof to the question.** Use a one-line comparison for one metric. Use a compact table when readers need to compare values, cases or checks. Explain the takeaway and state the scope, sample or conditions. For before-and-after evidence use matching inputs and label any missing baseline.
 - **Make it inspectable.** Put relevant links beside the claim, such as a recording, query, file, [PR, matching CI job or exact test](features/links.md). Keep revision, check and exit code visible where relevant. Link detailed logs for inspection. Label local evidence and use links the reader can open. Never publish evidence to obtain a link.
 - **Leave the reader something concrete to respond to.** Put a material caveat beside the result. If follow-up remains after authorized work is done, say what it would verify. If a real choice needs the reader, ask one focused question and say what it changes. When blocked, lead with the failed step and what would unblock it. Skip empty sections and generic offers.
 
-Keep the explanation proportional. Honor requests for full detail, code only, structured output or no media. Ordinary questions get a direct answer. See [three worked handoffs](features/handoffs.md).
+Keep the explanation proportional. Honor requests for full detail, code only, structured output or no media. Ordinary questions get a direct answer. See [worked handoffs](features/handoffs.md).
 
 ## Cleanup
 

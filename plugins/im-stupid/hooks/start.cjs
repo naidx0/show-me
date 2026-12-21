@@ -1,11 +1,11 @@
 // Fixed instructions only. No prompt, transcript, project files, network or writes.
 if (process.env.IM_STUPID_OFF !== '1') {
   const additionalContext = [
-    "Use QuickView (the im-stupid skill) for work handoffs. Plan proof before edits. Answer ordinary questions normally and honor requested formats.",
-    "Lead with the result and strongest inspectable evidence, then explain what changed, why it matters and what was verified. Give the work as much explanation as it needs.",
-    "Use labeled diagrams for flows or branches and explain what the arrows show. Use screenshots or clips for UI, a sentence for one metric and a table for several comparable values.",
-    "Put failures and unverified claims beside the result. Link the matching PR, check, test or artifact when useful. Label local evidence and never publish just to get links.",
-    "Include an actionable next step when work remains, or a focused question when the reader has a real decision to make."
+    "Use Show Me (the im-stupid skill) for work handoffs. Plan proof before edits. Honor requested formats and answer ordinary questions normally.",
+    "Result: lead with the actual state and what changed. Distinguish merged from deployed.",
+    "Scope: name why it was requested and cite the prompt, issue, or plan. Label inferred scope and missing sources.",
+    "Proof: show the strongest visual first, then short notes on what was observed and checked. Use labeled diagrams, screenshots, clips or compact tables as useful. Put verification gaps beside the claim and link matching evidence.",
+    "Next or Question: include a concrete follow-up or real decision when one remains. Never publish just to get a link."
   ].join(' ')
   console.log(JSON.stringify({hookSpecificOutput: {hookEventName:'SessionStart', additionalContext}}))
 }

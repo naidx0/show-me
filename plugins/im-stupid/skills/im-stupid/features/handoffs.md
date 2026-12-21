@@ -1,34 +1,54 @@
-# QuickView examples
+# Show Me examples
 
-These are example replies. The Save and timing cases use local fixtures. The receipt design is a proposal.
+The Cloud Connect reply is illustrative. Use links to the actual request and checks when applying it. The Save and performance examples use local fixtures.
 
-## UI interaction
+## Merged cloud connection
 
-**Save now stands out and confirms your click.**
+**Result** · Merged. Settings now lists the workspace you connected. Production rollout is pending.
 
-[Show matched Before and After screenshots and the playable click recording.]
+**Scope** · Requested in the Cloud Connect setup ticket. Add workspace linking in Settings and keep the linked workspace visible after reload.
 
-The button changed from gray to blue. Clicking it brings up “Saved” beside the button, so you can see that the form responded. The recording shows that response in the local demo. The demo has no storage. Once storage is connected, the check is to change the display name, save it, then reload and confirm that the new value stays.
-
-## System design
-
-**Proposed receipt flow. Checkout hands the order to a worker, which sends the receipt.**
+**Proof**
 
 ```mermaid
 flowchart TD
-  A[Checkout] -->|Enqueue paid order| B[Order queue]
-  B -->|Hand order to worker| C[Receipt worker]
-  C -->|Send email| D[Test inbox]
+    A[Settings] -->|Connect workspace| B{Cloud sign-in}
+    B -->|Approve| C[Settings shows linked workspace]
+    B -->|Cancel| D[Settings shows no new connection]
 ```
 
-- The queue puts email delivery outside the checkout request. This is the proposed behavior.
-- The worker-to-inbox step is still open. Trace one staging order and match its order ID to the email in the test inbox.
-- If the design owner needs to settle email failure handling, ask: Should sending be retried automatically when the provider is unavailable? That decision determines what the worker should do on a failed send.
+| Staging check | Observed |
+|---|---|
+| Approve, then reload | Same workspace still listed |
+| Cancel | Returned to Settings with no new connection |
+
+**Next** · After rollout, connect one test workspace in production and verify that it survives a reload.
+
+## UI interaction
+
+**Result** · Implemented locally. Save now stands out and confirms your click.
+
+**Scope** · Demo prompt asked for a more visible Save button and feedback on click.
+
+**Proof**
+
+[Matched Before and After screenshots and the playable click recording.]
+
+- Same form in both screenshots. The button changed from gray to blue.
+- The clip shows “Saved” beside the button after a click. The local fixture has no storage.
+
+**Next** · Once storage is connected, reload after editing and saving the display name. Check that the value stays.
 
 ## One measured change
 
-**The ID filter took 0.064 ms instead of 42.45 ms in the local benchmark.**
+**Result** · Implemented locally. The ID filter returned the same ordered results with less work.
 
-The test used the same 10,000 IDs and 1,200 lookups for both versions, with 12 samples per version. A set replaced repeated list scans, and the timing included building that set. Both versions returned the same ordered results, including duplicates. Production latency is still unmeasured.
+**Scope** · Benchmark prompt asked to speed up the ID filter while preserving results.
 
-[Link the raw samples and benchmark command.]
+**Proof**
+
+**42.45 ms → 0.064 ms** median, 12 samples per version.
+
+- Same 10,000 IDs and 1,200 lookups. Timing includes building the set.
+- Order and duplicates matched. Production latency remains unmeasured.
+- [Raw samples and benchmark command.]

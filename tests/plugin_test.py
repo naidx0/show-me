@@ -44,7 +44,15 @@ class Plugin(unittest.TestCase):
                     context = hook["additionalContext"]
                     self.assertLess(len(context), 1100)
                     self.assertNotRegex(context, r"(?i)\b(?:aim for|cap [^.]*)\s*\d+\s+words\b")
-                    self.assertIn("QuickView", context)
+                    labels = ("Result:", "Scope:", "Proof:", "Next or Question:")
+                    for label in labels:
+                        self.assertIn(label, context)
+                    positions = [context.index(label) for label in labels]
+                    self.assertEqual(positions, sorted(positions))
+                    scope_guidance = context[positions[1]:positions[2]]
+                    self.assertIn("prompt, issue, or plan", scope_guidance)
+                    self.assertIn("inferred scope", scope_guidance)
+                    self.assertIn("Show Me", context)
 
 
 if __name__ == "__main__":
