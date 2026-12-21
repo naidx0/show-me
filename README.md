@@ -10,27 +10,27 @@ Show Me gives Codex, Claude Code, and other agents a format for handing back fin
 
 | Finish | Source & Scope |
 |---|---|
-| **Save now shows “Saved” when clicked.** | **From:** Chat · **Scope:** Button color and click feedback. Storage isn't included. |
+| **Implemented locally** · Save turns blue and shows “Saved” on click. | **From:** Chat · **Scope:** Button color and click feedback. Storage isn't included. |
 
 | Before | After |
 |---|---|
 | ![Profile settings with a gray Save button](docs/before-light.png) | ![The same profile settings with a blue Save button](docs/after-light.png) |
 
-- **Save button**
-  - **Checked:** Clicking Save in a local browser displayed “Saved” beside the button.
-  - **Unverified:** Persistence. The demo has no storage.
+| Claim | ✓ Checked | ○ Unverified |
+|---|---|---|
+| **Save button** | Click in a local browser shows “Saved” | Persistence — no storage wired |
 
 **Next** · Once storage is wired up, save a new name and check that it survives a reload.
 
-Migrations, deployments and other stateful work also get a **Risk / Undo** line with the way back. If you need to decide something, the last line is one **Ask**.
+Real trade-offs add **Why**, stateful work adds **Risk / Undo**, and decisions end with one **Ask**.
 
 ### While it's still running
 
-> **Status ping:** `e2e` failed, one job still running
+> **Status ping** · `e2e` failed, 1 check still running
 >
 > `✗ e2e · ✓ lint · ✓ unit · ▸ windows`
 >
-> Checkout timed out at the login redirect. I'm reproducing it locally now.
+> **Now:** `e2e` timed out waiting for “Saved” in `profile.spec.ts`; reproducing locally · **You:** Nothing yet.
 
 Failures come first. A step gets a tick only if the agent saw it pass.
 
@@ -47,7 +47,7 @@ Highest  Before  █████████████████████
          After   ███████████████████▏      185 ms
 ```
 
-With too few runs it skips the chart and says so. If the two sides overlap too much, it tells the agent not to claim a win.
+The slow end sits beside the median so regressions can't hide. Too few runs skip the chart; overlapping runs flag no clear win.
 
 ## Install
 

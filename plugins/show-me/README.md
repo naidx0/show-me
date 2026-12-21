@@ -1,6 +1,6 @@
 # Show Me
 
-A local plugin for Codex and Claude Code. After setup, give your agent a normal task. A session-start hook asks it to show the result, say where the request came from and what was in scope, and put visual evidence before short notes and any next decision. Ordinary questions keep their usual format. The model decides how to answer. The plugin never intercepts or rewrites messages.
+A local plugin for Codex and Claude Code. After setup, give your agent a normal task. A session-start hook asks it to show the result, say where the request came from and what was in scope, and put visual evidence before a compact proof table and any next decision. Ordinary questions keep their usual format. The model decides how to answer. The plugin never intercepts or rewrites messages.
 
 ## Install
 

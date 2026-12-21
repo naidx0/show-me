@@ -24,13 +24,13 @@ The reader should know in five seconds what happened, whether to believe it and 
 
 ## Status ping
 
-Three short lines: the state, its shape, then what it's waiting on and whether the reader must act. Leave a blank line between them, or some chats join them up.
+Three short lines with blank lines between them: state, visual strip, then **Now** and **You** (or **Ask** when blocked).
 
-> **Status ping:** Deploying `a1b2c3d`, step 3 of 5
+> **Status ping** · Deploying `a1b2c3d` (step 3 of 5)
 >
 > `✓ build → ✓ migrate → ▸ rollout → · smoke → · promote`
 >
-> Waiting on the rollout health check. Nothing needed from you.
+> **Now:** Waiting on rollout health check · **You:** Nothing needed.
 
 - **Steps in order** get the arrow strip. **Parallel jobs** get `✓ lint · ✗ e2e · ▸ windows`. **Countable work** gets `chart.py meter 312 480 items`. Work with no shape gets one sentence.
 - **A failure goes first**, named, even while other jobs run. Say what you're doing about it.
@@ -46,16 +46,20 @@ Fill the slots in order. Leave out a slot with nothing real to say.
 ```markdown
 | Finish | Source & Scope |
 |---|---|
-| **Merged** · Settings lists the connected workspace. [PR] | **From:** [Setup ticket] · **Scope:** Linking only. Unlinking is a separate ticket. |
+| **Merged** · Settings lists the connected workspace. [PR] | **From:** [Setup ticket] · **Scope:** Linking only. Unlinking is separate. |
+
+| Claim | ✓ Checked | ○ Unverified |
+|---|---|---|
+| **Workspace linking** | Staging: approve → reload → listed [Staging run] | Production rollout |
 ```
 
-1. **Finish / Source & Scope.** Bold the true state: local, opened, merged, deployed, partial, failed, reverted or no change. Link what establishes it. **From** names the chat, ticket or CI run, or says **Inferred** and from what. **Scope** is the one-line boundary.
-2. **Visual.** The strongest one, right under the table.
-3. **Proof.** One parent bullet per claim. Indent **Checked** (action, observed result, link) and **Unverified** (each known gap). A tiny change needs one Checked line. Add **Why this approach** only when a real choice was made, with the reason you had or the one on record. Never infer a reason.
-4. **Risk / Undo.** Only for data, permissions, billing, deployments, external sends and shared config. Say what could break, then the exact way back. Reverting code doesn't restore data. Say if the way back is untested.
-5. **Next** or **Ask.** One line, last, only when real. An Ask says what each choice changes. If the work is finished, stop.
+1. **Finish / Source & Scope.** Bold the true state (`local`, `opened`, `merged`, `deployed`, `partial`, `failed`, `reverted`, or `no change`) and link what establishes it. **From** names the chat, ticket or CI run (or **Inferred** + from what). **Scope** is the one-line boundary.
+2. **Visual.** The strongest one, right under the top table (screenshots, clip, chart, or diagram). Omit if nothing visual earns its space.
+3. **Proof table.** `| Claim | ✓ Checked | ○ Unverified |` — one compact row per claim, short phrases only (never paragraphs). Put action, observed result (`✗` if failed) and link under `✓ Checked`; put each known gap (or `None`) under `○ Unverified`.
+4. **Why** / **Risk / Undo** (only when real, one line each with a blank line between them). `**Why** ·` only for a real trade-off you made or read on record (never inferred). `**Risk / Undo** ·` only for data, permissions, billing, deployments, external sends or shared config: what could break → exact way back (note if untested; code revert doesn't restore data).
+5. **Next** or **Ask.** One line, last, only when real (`**Next** ·` or `**Ask** ·` stating what each choice changes). Stop if finished.
 
-No section headings. A failed attempt uses the same card: what stopped it, what state things are in now, what would unblock it. See [worked handoffs](features/handoffs.md).
+No section headings. Keep handoffs light: short phrases, skip empty slots. A failed attempt uses the same card: what stopped it, what state things are in now, what would unblock it. See [worked handoffs](features/handoffs.md).
 
 ## Pick the visual
 

@@ -4,11 +4,11 @@ The Cloud Connect, bundle and migration replies are illustrative. The Save and p
 
 ## Merged cloud connection
 
-Stored credentials change here, so it carries a Risk / Undo line.
+Stored credentials change here, so it carries a **Risk / Undo** line.
 
 | Finish | Source & Scope |
 |---|---|
-| **Merged** · Settings now lists the workspace you connected. Production rollout is pending. [PR] | **From:** [Cloud Connect setup ticket] · **Scope:** Linking one workspace. Unlinking is a separate ticket. |
+| **Merged** · Settings now lists the workspace you connected. Production rollout is pending. [PR] | **From:** [Cloud Connect setup ticket] · **Scope:** Linking one workspace. Unlinking is separate. |
 
 ```mermaid
 flowchart TD
@@ -17,13 +17,15 @@ flowchart TD
     B -->|Cancel| D[Settings shows no new connection]
 ```
 
-- **Workspace linking**
-  - **Why this approach:** Reused the existing sign-in callback instead of adding a second one to secure.
-  - **Checked:** On staging, approve → reload → same workspace listed. Cancel → no new workspace. [Staging run]
-  - **Unverified:** Production. Rollout hasn't started.
-- **Risk / Undo:** A bad link could show the wrong workspace. Turn off the `cloud-connect` flag, then delete the new link rows. A revert alone leaves them. Rehearsed on staging.
+| Claim | ✓ Checked | ○ Unverified |
+|---|---|---|
+| **Workspace linking** | Staging: approve → reload → listed; cancel → none [Staging run] | Production rollout |
 
-**Next** · After rollout, connect one test workspace in production and verify that it survives a reload.
+**Why** · Reused the existing sign-in callback instead of adding a second one to secure.
+
+**Risk / Undo** · A bad link could show the wrong workspace → turn off `cloud-connect`, then delete the new link rows (rehearsed on staging; revert alone leaves rows).
+
+**Next** · After rollout, connect one test workspace in production and check that it survives a reload.
 
 ## UI interaction
 
@@ -31,15 +33,15 @@ A small screen change. No choice worth explaining and nothing stateful, so those
 
 | Finish | Source & Scope |
 |---|---|
-| **Implemented locally** · Save now stands out and confirms your click. | **From:** Chat · **Scope:** Button color and click feedback. Saving to storage isn't included. |
+| **Implemented locally** · Save now stands out and confirms your click. | **From:** Chat · **Scope:** Button color and click feedback. Storage isn't included. |
 
 [Matched Before and After screenshots and the playable click recording.]
 
-- **Save button**
-  - **Checked:** Matched screenshots show gray turn blue. The clip shows “Saved” after the click.
-  - **Unverified:** Persistence. The fixture has no storage.
+| Claim | ✓ Checked | ○ Unverified |
+|---|---|---|
+| **Save button** | Matched stills show gray → blue; clip shows “Saved” after click | Persistence — no storage wired |
 
-**Next** · Once storage is connected, reload after editing and saving the display name. Check that the value stays.
+**Next** · Once storage is connected, reload after saving a display name and verify it stays.
 
 ## One measured change
 
@@ -47,18 +49,19 @@ One value fell by a factor of hundreds, so a table says it better than a bar too
 
 | Finish | Source & Scope |
 |---|---|
-| **Implemented locally** · The ID filter returns the same ordered results with less work. | **From:** Chat · **Scope:** The filter function only. Callers are unchanged. |
+| **Implemented locally** · The ID filter returns the same ordered results with less work. | **From:** Chat · **Scope:** Filter function only. Callers unchanged. |
 
 | Median | Before (n=12) | After (n=12) |
 |---|---:|---:|
 | ms | 42.45 | 0.064 |
 
-- **ID filter**
-  - **Why this approach:** One set built up front replaces a list scan on every lookup.
-  - **Checked:** Same 10,000 IDs and 1,200 lookups, set creation included. Order and duplicates matched. [Raw samples and command]
-  - **Unverified:** Production latency.
+| Claim | ✓ Checked | ○ Unverified |
+|---|---|---|
+| **ID filter** | 10,000 IDs, 1,200 lookups; set build included; order & dupes match [Samples] | Production latency |
 
-**Ask** · Open the PR now or measure on staging first? Now starts review sooner. Staging first puts realistic numbers in the PR.
+**Why** · One set built up front replaces a list scan on every lookup.
+
+**Ask** · Open the PR now or measure on staging first? **Now** starts review sooner; **staging first** puts realistic numbers in the PR.
 
 ## Where the bundle went
 
@@ -66,7 +69,7 @@ Several things ranked, so it gets bars.
 
 | Finish | Source & Scope |
 |---|---|
-| **No change yet** · Half the launch bundle is vendor code. | **From:** Chat · **Scope:** Measuring only. Nothing was edited. |
+| **No change yet** · Half the launch bundle is vendor code. | **From:** Chat · **Scope:** Measuring only. Nothing edited. |
 
 ```text
 vendor    ████████████████████████  184.2 kB (50%)
@@ -75,9 +78,9 @@ charts    █████▎                    41 kB (11%)
 Other     █████▋                    44.1 kB (12%)
 ```
 
-- **Launch bundle**
-  - **Checked:** Production build, minified, before compression. [Build report]
-  - **Unverified:** Which vendor packages are used at launch.
+| Claim | ✓ Checked | ○ Unverified |
+|---|---|---|
+| **Launch bundle** | Production build, minified, uncompressed [Build report] | Which vendor packages load at launch |
 
 **Next** · Break the vendor chunk down by package.
 
@@ -87,16 +90,17 @@ It failed, so the first word says so and the card says what state things are in.
 
 | Finish | Source & Scope |
 |---|---|
-| **Failed, nothing changed** · The email migration stopped on duplicate addresses. [Run] | **From:** [Login ticket] · **Scope:** Staging only. Production wasn't touched. |
+| **Failed, nothing changed** · The email migration stopped on duplicate addresses. [Run] | **From:** [Login ticket] · **Scope:** Staging only. Production untouched. |
 
 `✓ backup → ✗ migrate → · verify`
 
-- **Email migration**
-  - **Checked:** The transaction rolled back. 4,812 rows before and after, same checksum.
-  - **Unverified:** Whether production has the same duplicates.
-- **Risk / Undo:** Rerunning is safe because it rolls back whole. The backup table is still there and can be dropped.
+| Claim | ✓ Checked | ○ Unverified |
+|---|---|---|
+| **Email migration** | ✗ Rolled back; 4,812 rows before/after, same checksum | Duplicates in production |
 
-**Ask** · Merge the 14 duplicate accounts, or skip them and report? Merging fixes login for everyone but can't be undone. Skipping leaves 14 people locked out.
+**Risk / Undo** · Whole transaction rolls back, so rerunning is safe; drop the leftover backup table when done.
+
+**Ask** · Merge the 14 duplicate accounts or skip them? **Merge** fixes login for all but can't be undone; **skip** leaves 14 people locked out.
 
 ## Status ping
 

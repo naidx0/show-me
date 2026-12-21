@@ -51,13 +51,22 @@ class Plugin(unittest.TestCase):
                     self.assertLess(len(context), 1100)
                     self.assertNotRegex(context, r"(?i)\b(?:aim for|cap [^.]*)\s*\d+\s+words\b")
                     for part in ("**From:**", "chat, ticket, CI run, or Inferred", "**Scope:**",
-                                 "or asked how it's going", "Failures first", "Tick only what you observed", "whether the person must act",
-                                 "even failed or partial", "chart for numbers", "never inferred",
-                                 "Skip section headings", "only for stateful work: what could break"):
+                                 "asked how it's going", "**Status ping** ·", "**Now:**", "**You:**",
+                                 "Claim | ✓ Checked | ○ Unverified", "Failures first",
+                                 "Tick only what you observed", "even failed or partial",
+                                 "chart for numbers", "never inferred", "Skip section headings",
+                                 "only for stateful work: what could break",
+                                 "**Why** ·", "**Risk / Undo** ·", "**Next** ·", "**Ask** ·"):
                         self.assertIn(part, context)
-                    order = [context.index(part) for part in (
-                        "**Status ping:**", "Finish and Source & Scope", "strongest visual", "**Why this approach**",
-                        "**Checked**", "**Unverified**", "**Risk / Undo**", "**Next**", "**Ask**")]
+                    ping = context.index("**Status ping** ·")
+                    finish = context.index("Finish and Source & Scope")
+                    visual = context.index("strongest visual")
+                    proof = context.index("Claim | ✓ Checked | ○ Unverified")
+                    why = context.index("**Why** ·")
+                    risk = context.index("**Risk / Undo** ·")
+                    nxt = context.index("**Next** ·")
+                    ask = context.index("**Ask** ·", nxt)
+                    order = [ping, finish, visual, proof, why, risk, nxt, ask]
                     self.assertEqual(order, sorted(order))
 
     def test_examples_follow_the_card(self):
@@ -65,20 +74,23 @@ class Plugin(unittest.TestCase):
         examples = (skill / "features/handoffs.md").read_text().split("\n## ")[1:]
         cards = {text.splitlines()[0]: text for text in examples if "| Finish |" in text}
         readme = (ROOT / "README.md").read_text()
-        cards["README"] = readme.split("## What it looks like")[1].split("Migrations, deployments")[0]
+        cards["README"] = readme.split("## What it looks like")[1].split("Real trade-offs")[0]
         for name, text in cards.items():
             with self.subTest(name):
+                self.assertNotIn("  - **Checked:**", text)
+                self.assertNotIn("  - **Unverified:**", text)
                 parts = ["| Finish | Source & Scope |", "**From:**", "**Scope:**",
-                         "  - **Checked:**", "  - **Unverified:**"]
+                         "| Claim | ✓ Checked | ○ Unverified |"]
                 order = [text.index(part) for part in parts]
                 self.assertEqual(order, sorted(order))
-                endings = [line for line in text.splitlines() if line.startswith(("**Next**", "**Ask**"))]
+                endings = [line for line in text.splitlines() if line.startswith(("**Next** ·", "**Ask** ·"))]
                 self.assertEqual(len(endings), 1)
                 self.assertEqual(text.strip().splitlines()[-1], endings[0])
         def having(part):
             return {name for name, text in cards.items() if part in text}
-        self.assertEqual(having("**Risk / Undo:**"), {"Merged cloud connection", "Migration that stopped"})
-        self.assertEqual(having("**Why this approach:**"), {"Merged cloud connection", "One measured change"})
+        self.assertEqual(having("**Risk / Undo** ·"), {"Merged cloud connection", "Migration that stopped"})
+        self.assertEqual(having("**Why** ·"), {"Merged cloud connection", "One measured change"})
+        self.assertIn("| **Implemented locally**", cards["README"])
         self.assertIn("| **Failed", cards["Migration that stopped"])
 
     def test_pings_show_state_shape_and_action(self):
@@ -86,14 +98,20 @@ class Plugin(unittest.TestCase):
         seen = 0
         for path in (skill / "SKILL.md", skill / "features/status.md", ROOT / "README.md"):
             for quote in re.findall(r"(?:^>.*\n)+", path.read_text(), re.M):
-                if "**Status ping:**" not in quote:
+                if "**Status ping** ·" not in quote:
                     continue
                 seen += 1
                 with self.subTest(quote):
                     self.assertNotRegex(quote, r"> .*\n> ", "Markdown joins adjacent lines")
                     lines = [line[2:] for line in quote.strip().splitlines() if line != ">"]
-                    self.assertTrue(lines[0].startswith("**Status ping:**"))
+                    self.assertEqual(len(lines), 3)
+                    self.assertTrue(lines[0].startswith("**Status ping** ·"))
                     self.assertRegex(lines[1], r"^`[✓✗█]")
+                    self.assertTrue(
+                        (lines[2].startswith("**Now:**") and "· **You:**" in lines[2])
+                        or lines[2].startswith("**Ask** ·"),
+                        f"Missing **Now:**/**You:** or **Ask** · in {lines[2]!r}",
+                    )
                     self.assertNotIn("|", quote)
                     if "✗" in quote:
                         self.assertIn("failed", lines[0])
