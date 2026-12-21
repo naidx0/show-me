@@ -40,6 +40,14 @@ python3 "$SKILL/scripts/compare.py" runs.csv ms
 python3 "$SKILL/scripts/pr_links.py" --list-jobs
 ```
 
+## Status ping or handoff
+
+Decide this first. If the work, deploy or CI run is still going, send a status ping. That is the whole reply, one or two plain lines with no table, bullets or Next line, even when some checks have already passed.
+
+> **Status ping:** Lint is fixed and pushed. Two of three CI jobs are green, Windows is still running.
+
+Say what moved and what you're waiting on. Send the full card once, when the work is done. If you're blocked or need a decision, use **Ask** so it doesn't get buried in a ping.
+
 ## The handoff
 
 Fill the slots in this order. A conditional slot with nothing real to say is left out, with no placeholder.
@@ -63,20 +71,12 @@ These links are placeholders. Use links the reader can open. Never give a remote
 - **From** names where the instruction was given, such as Chat, a ticket, or the CI run that failed. Use **Inferred** when nobody asked for it, and say what it was inferred from. Say so when the source is unavailable.
 - **Scope** is one line on the boundary. Name what was deliberately left out if a reader might expect it.
 - **Finish** distinguishes local, opened, merged and deployed.
-- **Why this approach** is one line on what decided it, such as the alternative it beat, a constraint or an existing pattern. Never invent a rejected alternative. When wrapping up work you didn't do, take the reason from the record or say it wasn't recorded.
+- **Why this approach** is one line on what decided it, such as the alternative it beat, a constraint or an existing pattern. Never invent a reason or a rejected alternative. When wrapping up work you didn't do, quote the recorded reason. If there is none, write “Not recorded.” Restating the benefit of the change is not a reason for the approach.
 - **Checked** gives the command or action, its observed result and a link. **Unverified** names each known gap. Drop that line only when there is no gap.
-- **Risk / Undo** applies to migrations, stored data, permissions, billing, deployments, external sends and shared config. Skip it on small UI, copy and docs changes. A code revert doesn't restore data or recall a message, so say what does. Label an undo path you haven't rehearsed as untested.
+- **Risk / Undo** names what could go wrong first, then the way back. It applies to migrations, stored data, permissions, billing, deployments, external sends and shared config. Skip it on small UI, copy and docs changes. A code revert doesn't restore data or recall a message, so say what does. Label an undo path you haven't rehearsed as untested.
 - **Next** and **Ask** are alternatives. Use one, last, on its own line. If the work is finished, stop after the proof.
 
-Bold any finding or blocker that changes the takeaway. Add bullets below a visual only for what it cannot show. For hosts that cannot render tables, use two plain lines with the same information.
-
-### Status pings
-
-While work is still running, send one or two plain lines and no table.
-
-> **Status ping:** Lint is fixed and pushed. Two of three CI jobs are green, Windows is still running.
-
-Say what moved and what you're waiting on. Send the full card once, when the work is done. If you're blocked or need a decision, use **Ask** so it doesn't get buried in a ping.
+Skip section headings. Bold any finding or blocker that changes the takeaway. Add bullets below a visual only for what it cannot show. For hosts that cannot render tables, use two plain lines with the same information.
 
 ### Evidence
 

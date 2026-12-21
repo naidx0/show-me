@@ -61,9 +61,12 @@ class Plugin(unittest.TestCase):
                     self.assertIn("indented sub-bullets", context)
                     order = [context.index(part) for part in (
                         "strongest visual", "**Why this approach**", "**Checked**", "**Unverified**",
-                        "**Risk / Undo**", "**Next**", "**Ask**", "**Status ping:**")]
+                        "**Risk / Undo**", "**Next**", "**Ask**")]
                     self.assertEqual(order, sorted(order))
-                    self.assertIn("only for stateful or high-impact work", context)
+                    self.assertLess(context.index("**Status ping:**"), table)
+                    self.assertIn("never invent one", context)
+                    self.assertIn("Skip section headings", context)
+                    self.assertIn("only for stateful or high-impact work, saying what could break", context)
 
     def test_examples_follow_the_card(self):
         skill = ROOT / "plugins/show-me/skills/show-me"
