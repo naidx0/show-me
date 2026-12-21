@@ -1,6 +1,6 @@
-# I'm Stupid
+# QuickView
 
-A local plugin for Codex and Claude Code. After setup, give your agent a normal task. A session-start hook asks it to show what changed, with proof and a useful next step. Ordinary questions keep their usual format. The model decides how to answer. The plugin never intercepts or rewrites messages.
+A local plugin for Codex and Claude Code. After setup, give your agent a normal task. A session-start hook asks it to show what changed, explain the evidence, and surface a useful next step or decision. Ordinary questions keep their usual format. The model decides how to answer. The plugin never intercepts or rewrites messages.
 
 ## Install
 
@@ -26,7 +26,7 @@ Start a new trusted session. Check `/hooks` if the startup instruction is missin
 
 ## Try it
 
-Ask “Summarize these local page-load measurements in ms. Old 220, 210, 200. New 150, 160, 170.” Expect a compact comparison of the two medians, 210 and 160 ms, with a 50 ms drop. Then ask “What is a median?” Expect an ordinary answer.
+Ask “Summarize these local page-load measurements in ms. Old 220, 210, 200. New 150, 160, 170.” Expect the medians, 210 and 160 ms, with a 50 ms drop and a sentence explaining what the local check covers. Then ask “What is a median?” Expect an ordinary answer.
 
 If the default is unavailable, ask the agent to use the im-stupid skill explicitly. For a single exception, ask for a full explanation. To silence the hook, set IM_STUPID_OFF=1 in the host environment before launch. The skill remains available on request.
 

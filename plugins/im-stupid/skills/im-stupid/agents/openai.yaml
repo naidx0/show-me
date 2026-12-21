@@ -1,4 +1,4 @@
 interface:
-  display_name: "I'm Stupid"
-  short_description: "Show the result, visual proof and one next step"
-  default_prompt: "Use $im-stupid to show what changed, the proof and one useful next step."
+  display_name: "QuickView"
+  short_description: "See what changed and inspect the evidence."
+  default_prompt: "Use $im-stupid to show what changed, explain the proof, and flag anything that needs my attention."

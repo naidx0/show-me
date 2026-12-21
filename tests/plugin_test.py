@@ -41,7 +41,10 @@ class Plugin(unittest.TestCase):
                     hook = json.loads(result.stdout)["hookSpecificOutput"]
                     self.assertEqual(hook["hookEventName"], "SessionStart")
                     self.assertIn("im-stupid", hook["additionalContext"])
-                    self.assertLess(len(hook["additionalContext"]), 1100)
+                    context = hook["additionalContext"]
+                    self.assertLess(len(context), 1100)
+                    self.assertNotRegex(context, r"(?i)\b(?:aim for|cap [^.]*)\s*\d+\s+words\b")
+                    self.assertIn("QuickView", context)
 
 
 if __name__ == "__main__":

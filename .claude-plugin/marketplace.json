@@ -1,7 +1,7 @@
 {
   "name": "plain-proof",
   "metadata": {
-    "description": "Show the result, visual proof and one useful next step."
+    "description": "QuickView shows what changed, the evidence and what needs your attention."
   },
   "owner": {
     "name": "Plain Proof"

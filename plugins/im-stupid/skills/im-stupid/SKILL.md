@@ -1,17 +1,15 @@
 ---
 name: im-stupid
-description: "Give a short visual handoff after work. Use for I'm Stupid, proof-only wrap-ups, PR handoffs with linked checks, requests to show what changed with screenshots, video, numbers or a diagram, or project instructions enabling this format. Start before edits to preserve the baseline. Skip ordinary questions, casual self-criticism and requests for a full report."
+description: "Give a QuickView handoff with the result, visual evidence and enough explanation to review finished work. Use for work wrap-ups, PR handoffs, requests to show what changed, or project instructions enabling QuickView (formerly I'm Stupid). Start before edits to preserve the baseline. Skip ordinary questions and honor requests for a different format."
 ---
 
-# I'm Stupid
+# QuickView
 
-Make the result easy to check in seconds. Speak to a capable adult. Never use the skill's name to describe the person.
-
-For a short wrap-up, use only the requested inputs and the relevant recipe. Stay in the assigned folder. Do not search sibling projects for extra material or narrate routine reads. Stop gathering once each claim is supported or marked unverified.
+Make the result easy to check and give the reader enough context to respond. Use one style for handoffs and scale the explanation to the work. Stay in the assigned folder. Stop gathering once each claim is supported or marked unverified.
 
 With the plugin's SessionStart hook enabled, use this format by default for work handoffs. Without hooks, users can opt in through AGENTS.md or CLAUDE.md.
 
-> Use im-stupid for work handoffs. Plan evidence before editing and finish with the result, visual proof and one useful next move.
+> Use im-stupid for work handoffs. Plan evidence before editing. Show the result and proof, explain what changed, and surface any meaningful next step or decision.
 
 ## Launch
 
@@ -23,7 +21,7 @@ Check build, data, device and access. Start an isolated instance if needed. Veri
 
 ## Drive
 
-Use the real control, command or request. Check the resulting state independently. If a task spans rows, cover each distinct claim together. Open only the relevant [recipes](features/README.md).
+Use the real control, command or request. Check the resulting state independently. Group related claims around the same evidence. Open only the relevant [recipes](features/README.md).
 
 | What changed | Show |
 |---|---|
@@ -42,28 +40,16 @@ python3 "$SKILL/scripts/compare.py" runs.csv ms
 python3 "$SKILL/scripts/pr_links.py" --list-jobs
 ```
 
-## Evidence
+## The handoff
 
-Show the result in the first screen. Give the strongest proof a short headline in the user's words. A reader should understand the change without opening a log or reading code.
+Open with the result in the reader's words. Put the strongest evidence immediately below. Then explain what changed, why it matters, and what the evidence actually verifies. A small fix may take a few sentences. For work with several moving parts, use short paragraphs or bullets so each point has room.
 
-- **Show.** Put the visual directly under its headline. Label both states and what changed. Pair color with text. Give media a short description. For a narrow screen stack the states in time order. A single changed line can be the whole visual.
-- **Qualify.** Put failures, regressions and missing checks beside the claim. If blocked, lead with the failed step and what would unblock it. Never fake a baseline. Use a labeled fallback if the preferred format is unavailable.
-- **Offer one move.** Name the next useful action only when it adds value. Skip generic offers. Do any remaining in-scope work first.
-- **Link the claim.** For repo changes, check for an existing PR when accessible. Follow [the linking guide](features/links.md). Match evidence to the tested revision. Local work stays labeled local. Never create a PR or upload proof just to get a link.
-- **Keep supporting detail available.** Use native cards, attachments or descriptive links. Put long logs or secondary views under a disclosure if supported. Keep required evidence such as revision, check and exit code visible. Never send local paths to remote readers.
+- **Show the change.** Use native cards, playable clips, paired screenshots or an inspectable diff. For flows, state changes, handoffs and failure branches, lead with a small diagram. Label arrows with what happens and explain the changed path or last verified boundary in a sentence below. Pair implemented flows with a real check. See [diagram examples](features/flow.md).
+- **Match the proof to the question.** Use a one-line comparison for one metric. Use a table when readers need to compare several values, dimensions or cases. Explain the takeaway and state the scope, sample or conditions. For before-and-after evidence use matching inputs and label any missing baseline.
+- **Make it inspectable.** Put relevant links beside the claim, such as a recording, query, file, [PR, matching CI job or exact test](features/links.md). Keep revision, check and exit code visible where relevant. Link detailed logs for inspection. Label local evidence and use links the reader can open. Never publish evidence to obtain a link.
+- **Leave the reader something concrete to respond to.** Put a material caveat beside the result. If follow-up remains after authorized work is done, say what it would verify. If a real choice needs the reader, ask one focused question and say what it changes. When blocked, lead with the failed step and what would unblock it. Skip empty sections and generic offers.
 
-Count all prose, including captions. Aim for 30 words, cap at 60 unless a required disclosure or requested format needs more. Delete the preamble, procedure, duplicate numbers and repeated conclusion. Honor requests for full detail, code only, structured output or no media. Ordinary questions need a direct answer.
-
-Example of a partial result
-
-**The export finishes locally. Delivery still fails.**
-
-| Step | Observed |
-|---|---|
-| Create file | 18 rows |
-| Send email | Rejected by test mailbox |
-
-Next, check which senders the test mailbox allows.
+Keep the explanation proportional. Honor requests for full detail, code only, structured output or no media. Ordinary questions get a direct answer. See [three worked handoffs](features/handoffs.md).
 
 ## Cleanup
 

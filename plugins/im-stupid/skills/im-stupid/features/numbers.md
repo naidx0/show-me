@@ -12,7 +12,7 @@ Repeat the same operation with the same input, environment, cache state, warmup 
 
 Preconditions: comparable observations with units. Keep raw samples and the exact command. For a median, use `python3 "$SKILL/scripts/compare.py" runs.csv ms` with a header of `build,ms` and one measurement per row, tagged old or new. Replace ms with the actual column. The command prints Markdown and never edits the CSV.
 
-Example for local observations of 210, 180, 200 versus 165, 150, 160 ms
+For one measure, lead with the comparison in a sentence. Example: “Local median fell from 200 to 160 ms (−40 ms, −20%, three runs per version).” Use a table when several values need to be compared together. The helper prints a table for these local observations.
 
 | Median | Before (n=3) | After (n=3) | Change | Relative |
 |---|---:|---:|---:|---:|

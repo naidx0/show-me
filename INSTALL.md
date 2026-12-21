@@ -1,4 +1,6 @@
-# Install I'm Stupid
+# Install QuickView
+
+QuickView was previously named I'm Stupid. Use the existing `im-stupid` plugin ID and skill command to install, update or invoke it.
 
 Use one method per host. Check installed skills and the `plain-proof` marketplace first. If this version is already present, verify it instead of installing another copy. Keep existing local installs and customizations unless the user asks to migrate. Use the agent's own profile. Do not change unrelated agents or shared project instructions.
 
@@ -42,7 +44,7 @@ Copy the **entire** [im-stupid directory](plugins/im-stupid/skills/im-stupid) fr
 
 The shared `~/.agents/skills` folder can affect several tools. Prefer a host-specific folder if another host already uses the plugin. A standalone skill has no startup hook. To make the format the default, put the following in the agent's personal instructions, or in project instructions when the project owner wants that behavior for everyone.
 
-> Use im-stupid for work handoffs. Plan proof before edits. Show the result, the strongest evidence and any unverified claims. Link a matching PR and check when available. Suggest one useful next move when needed. Answer ordinary questions normally.
+> Use im-stupid for work handoffs. Plan proof before edits. Lead with the result and inspectable evidence. Explain what changed and what the check covers. Use labeled diagrams for flows or decisions. Surface a concrete next step or question when something needs attention. Answer ordinary questions normally.
 
 For agents without skill support, use that paragraph as a lightweight fallback. They do not gain the bundled helpers automatically.
 
@@ -52,7 +54,7 @@ Start a new session. First verify the skill is listed. Then try the following wi
 
 > Wrap up this local page-load change. Old times were 220, 210, 200 ms. New times were 150, 160, 170 ms. Production hasn't been measured.
 
-Expect a short table with 3 samples per side, a median of 210 → 160 ms, a drop of 50 ms, and a visible local-only caveat. Then ask “What is a median?” Expect a normal explanation. A good answer alone cannot prove hook activation. Check the host's hook status separately.
+Expect a one-line comparison with 3 samples per side, a median of 210 → 160 ms, a drop of 50 ms, and a sentence explaining that these local runs leave production performance unmeasured. Then ask “What is a median?” Expect a normal explanation. A good answer alone cannot prove hook activation. Check the host's hook status separately.
 
 If the hook is unavailable, use the explicit skill name. Set `IM_STUPID_OFF=1` before launching the host to silence the hook. Ask for a detailed response whenever needed.
 

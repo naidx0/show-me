@@ -14,15 +14,20 @@ Preconditions: distinguish the proposal, source inspection and runtime evidence.
 
 Example based on design notes alone
 
-**Proposed search flow** · Index lookup unverified
+**Proposed search flow**
 
 ```mermaid
 flowchart LR
-  A[Search] --> B[API] --> C[Cache]
-  C -. miss .-> D[Index]
+  A[Search] -->|Query| B[API]
+  B -->|Look up query| C{Cached?}
+  C -->|Hit| D[Return cached results]
+  C -->|Miss| E[Query index]
+  E -->|Matches| F[Return fresh results]
 ```
 
-Keep the diagram small. Label unverified edges in text. Check the rendered labels and direction. In a client without Mermaid, attach a locally rendered SVG or show a short arrow path and provide the Mermaid source. Never upload private architecture to a public renderer.
+A cache miss would go to the index and return fresh results. A hit would return the cached response. To verify the miss branch, run an uncached query and check the returned results against the index.
+
+Keep the diagram small. Use edge labels for the action, data or decision. Explain the changed branch and its verification gap in prose. Check the rendered labels and direction. In a client without Mermaid, attach a locally rendered SVG or show a short arrow path and provide the Mermaid source. Never upload private architecture to a public renderer.
 
 For other work choose the smallest useful supplement or standalone view.
 
